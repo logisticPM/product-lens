@@ -17,7 +17,9 @@
 
 ## Launch with DeepSeek Harness
 
-Extract the source ZIP. In the folder containing `package.json`, run the following with Node 22+, npm and an already configured `dsh` command on your PATH.
+The plugin alone supports Node 22+. DSH 0.4.0-alpha.1 requires Node `^24.22.3 || >=26.13.1`. We used Node 24.24.0. Check `node -v` and `dsh --help` first.
+
+Extract the source ZIP. In the folder containing `package.json`, run the following with npm, a compatible Node.js version and an already configured `dsh` command on your PATH.
 
 ```sh
 npm start

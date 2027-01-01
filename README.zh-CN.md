@@ -17,7 +17,9 @@
 
 ## 接入 DeepSeek Harness
 
-先确认本机有 Node.js 22 或更高版本、npm 和已配置模型的 DeepSeek Harness。终端应能运行 `dsh --help`。实测环境为 Windows、Node 24 和 DSH Web 0.4.0-alpha.1。
+插件自身支持 Node 22+，但 DSH 0.4.0-alpha.1 要求 Node 版本满足 `^24.22.3 || >=26.13.1`。本次使用 24.24.0。先用 `node -v` 确认版本。
+
+本机还需要 npm 和已配置模型的 DeepSeek Harness。终端应能运行 `dsh --help`。
 
 解压源码包，在包含 `package.json` 的目录运行以下命令。无需安装插件依赖。
 
