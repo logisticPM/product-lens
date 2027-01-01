@@ -2,6 +2,10 @@ const $ = id => document.getElementById(id)
 const demo = window.demoSpec
 let selection
 const token = location.hash.slice(1)
+// Each revision has its own fragment. Navigating to it in this tab keeps the old document alive.
+if (!demo) window.addEventListener('hashchange', () => {
+  if (location.hash.slice(1) !== token) location.reload()
+})
 const text = (id,s) => { $(id).textContent = s }
 if (demo) {
   text('mode','Offline demo')

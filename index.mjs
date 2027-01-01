@@ -12,6 +12,7 @@ export function apply(ctx) {
       spec:{type:'string',description:'JSON text e.g. {"title":"Shipping after a coupon","keep":[{"input":"$20 order","expected":"$5"}],"scenes":[{"input":"$51 order minus $3 coupon","current":"$5","options":["Free","$5"]}]}. Supply 1-8 scenes, each with 2-4 distinct concrete output strings (1-800 characters). Use measured current results. No markup.'+panelGuide},
       id:{type:'string',description:'Same-session Lens ID. Omit spec when collecting.'},
       fixes:{type:'string',description:'For needs_input only. Send id and JSON text mapping listed paths to verified values. Money requires explicit units, e.g. cents 250. Never guess.'},
+      fresh:{type:'boolean',description:'With spec only. Set true for an independent preview even if it resembles an unfinished repair.'},
       changes:{type:'string',description:'Revise a confirmed layout or checkout with its id and JSON text of changed keys only. Use width, minimum, percent or stack. Unchanged settings and orders carry over. Share the new URL and wait for confirmation.'},
       actual:{type:'string',description:'Optional JSON array of observed output strings in confirmed examples order, with id.'}
     }},
@@ -19,7 +20,8 @@ export function apply(ctx) {
       render:(_,v)=>[{type:'text',text:JSON.stringify(v)}]},
     async execute(args,exec) {
       const {spec,id,actual,fixes,changes} = args
-      if (Object.keys(args).some(k=>!['spec','id','actual','fixes','changes'].includes(k))) throw Error('Unknown Lens argument')
+      if (Object.keys(args).some(k=>!['spec','id','actual','fixes','changes','fresh'].includes(k))) throw Error('Unknown Lens argument')
+      if (args.fresh!==undefined && (!spec || typeof args.fresh!=='boolean')) throw Error('Use fresh with spec alone')
       const owner = exec.agent?.session?.id ?? exec.agent?.id
       if (!owner || (spec !== undefined) === (id !== undefined) || (spec !== undefined && (typeof spec!=='string' || !spec)) || (id !== undefined && (typeof id!=='string' || !id)) || (spec && actual !== undefined) || spec?.length > 65536)
         throw Error('Provide either spec or id in a local session')
@@ -35,7 +37,7 @@ export function apply(ctx) {
       }
       if (id) return s.read(owner,id,actual === undefined ? undefined : JSON.parse(actual))
       const input = JSON.parse(spec)
-      try { return s.open(owner,input) }
+      try { return (!args.fresh && s.retry(owner,input)) || s.open(owner,input) }
       catch (error) {
         const ticket = s.requestRepair(owner,input)
         if (ticket) return ticket
