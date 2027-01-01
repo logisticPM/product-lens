@@ -8,5 +8,5 @@
   "exports": {".":"./index.mjs","./package.json":"./package.json"},
   "engines": {"node": ">=22"},
   "files": ["index.mjs","lens.mjs","panels.mjs","repairs.mjs","examples","evidence/copy.json","ui","local.yml","cordis.patch.yml","demo.mjs","demo-zh.mjs","RESEARCH.md","CONTRIBUTING.md","README.zh-CN.md"],
-  "scripts": {"start":"dsh web --patch ./local.yml --host 127.0.0.1","test":"node --test tests/core.test.mjs tests/repairs.test.mjs","demo":"node demo.mjs"}
+  "scripts": {"start":"dsh web --patch ./local.yml --host 127.0.0.1","test":"node --test tests/core.test.mjs tests/repairs.test.mjs tests/revise.test.mjs","demo":"node demo.mjs"}
 }
