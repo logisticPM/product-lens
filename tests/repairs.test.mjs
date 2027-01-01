@@ -48,3 +48,24 @@ test('expired repairs and ambiguous requests fail closed',async t=>{
   await assert.rejects(run({spec:JSON.stringify(spec),fixes:'{}'}))
   await assert.rejects(run({id,actual:'[]',fixes:'{}'}))
 })
+
+test('a unique checkout retry preserves bounds, independent previews remain independent',async t=>{
+  const {spec,run}=setup(t)
+  const bad=structuredClone(spec)
+  for (const c of bad.controls) if(c.key==='percent'){ c.max=70; c.value=null }
+  const send=(input,extra={},user)=>run({spec:JSON.stringify(input),...extra},user)
+  const ticket=await send(bad)
+  assert.equal(ticket.status,'needs_input')
+  assert.equal((await send(spec,{fresh:true})).note,undefined)
+  assert.equal((await send(spec,{},'other')).note,undefined)
+  const changed=structuredClone(spec)
+  changed.orders[0].qty++
+  assert.equal((await send(changed)).note,undefined)
+  const retry=await send(spec)
+  assert.match(retry.note,/bounds/)
+  const {origin,hash}=new URL(retry.url)
+  const res=await fetch(origin+'/lens',{method:'POST',headers:{origin,'content-type':'application/json'},
+    body:JSON.stringify({token:hash.slice(1),action:'view'})})
+  assert.equal((await res.json()).spec.controls.find(c=>c.key==='percent').max,70)
+  assert.equal((await send(spec)).note,undefined)
+})

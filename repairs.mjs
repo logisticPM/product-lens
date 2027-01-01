@@ -1,3 +1,4 @@
+import {isDeepStrictEqual} from 'node:util'
 import {randomUUID} from 'node:crypto'
 
 // Only these server-generated paths can be changed. Never infer missing amounts.
@@ -66,6 +67,35 @@ export function repairs(ttl) {
   }
   return {
     issue, purge,
+    // A model may retry with a rebuilt checkout instead of sending fixes.
+    // Reuse only a unique value-only repair in this session. Explicit fresh
+    // requests and unrelated previews never inherit pending data.
+    retry(owner,input,open) {
+      purge()
+      if (input?.preview!=='checkout' || !Array.isArray(input.controls)) return
+      const candidates = [...tickets].filter(([,t])=>t.owner===owner && t.spec.preview==='checkout')
+      if (candidates.length!==1) return
+      const [id,ticket] = candidates[0]
+      const draft = structuredClone(ticket.spec)
+      const fields = repairFields(draft)
+      if (!fields.every(f=>f.path.endsWith('.value'))) return
+      if (draft.controls.length!==input.controls.length) return
+      const normalized = structuredClone(input)
+      for (const field of fields) {
+        const index = draft.controls.findIndex(c=>c.key+'.value'===field.path)
+        const replacement = normalized.controls[index]
+        if (!replacement || replacement.key!==draft.controls[index].key) return
+        try { field.set(field.decode(replacement.value)) } catch { return }
+        if (replacement.key!=='stack') {
+          replacement.min=draft.controls[index].min
+          replacement.max=draft.controls[index].max
+        }
+      }
+      if (!isDeepStrictEqual(draft,normalized)) return
+      const result=open(owner,draft)
+      tickets.delete(id)
+      return {...result,note:'Retained the original checkout bounds during repair. Use fresh with spec for an independent preview.'}
+    },
     clear:()=>tickets.clear(),
     apply(owner,id,values,open) {
       purge()

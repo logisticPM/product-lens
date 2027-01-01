@@ -89,6 +89,7 @@ export async function serve(ttl = 1800000) {
   timer.unref()
   return {
     requestRepair: fixes.issue,
+    retry(owner,input) { return fixes.retry(owner,input,this.open) },
     repair(owner,id,patch) { return fixes.apply(owner,id,patch,this.open) },
     open(owner,spec) {
       purge()

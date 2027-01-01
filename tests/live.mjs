@@ -40,7 +40,7 @@ export async function exercise({auth,bin,playwright,root=tmpdir(),tasks=['layout
     const read=()=>JSON.parse(readFileSync(file,'utf8'))
     const before=read()
     const report={task,model,calls:0,tools:[],usage:[],verified:false}
-    let opened,confirmed,h,saved=false
+    let opened,confirmed,h,saved=false,revision
     async function* stream(messages,tools) {
       assert.ok(++report.calls<=(opened?11:3),'model budget')
       const opts={messages,tools,provider:'deepseek',model,maxTokens:1800,reasoningEffort:'off',signal:AbortSignal.timeout(80000)}
@@ -74,6 +74,11 @@ export async function exercise({auth,bin,playwright,root=tmpdir(),tasks=['layout
       lens.execute=async (args,exec)=>{
         report.tools.push('product_lens')
         const r=await execute(args,exec)
+        if (r.url && args.changes !== undefined) {
+          assert.ok(saved && confirmed && task==='checkout')
+          revision=r
+          return {...r,url:'[link delivered locally]'}
+        }
         if(r.url){
           const s=panel(JSON.parse(args.spec))
           assert.equal(s.preview,task)
@@ -176,6 +181,26 @@ export async function exercise({auth,bin,playwright,root=tmpdir(),tasks=['layout
           count++
         }
         report.checks=count
+        // Isolate a post-confirmation revision from the original project edit.
+        const rate=s.controls.find(c=>c.key==='percent')
+        const next=rate.min<=12 && rate.max>=12 && percent!==12 ? 12 : percent===rate.min ? rate.max : rate.min
+        await turn('Use product_lens with confirmed id '+opened.id+' and changes to try only '+next+'% off. Keep everything else. Show a new preview and wait. Do not write settings.')
+        if (!revision) await turn('Retry with product_lens. Send only id '+opened.id+' and changes as a JSON string containing the percent key set to '+next+'.')
+        assert.ok(revision?.url,'Missing revision preview')
+        const expected={minimum,percent:next,stack}
+        assert.deepEqual(revision.receipt.controls,expected)
+        assert.deepEqual(revision.receipt.changed,['percent'])
+        await Promise.all([page.waitForEvent('load'),page.goto(revision.url)])
+        await page.waitForSelector('#confirm:enabled')
+        assert.equal(Number(await page.inputValue('#minimum')),minimum)
+        assert.equal(Number(await page.inputValue('#percent')),next)
+        await page.click('#confirm')
+        await page.waitForSelector('#done:visible')
+        const checked=await execute({id:revision.id},{agent:h.agent})
+        assert.deepEqual(checked.selected,expected)
+        assert.deepEqual(checked.rows.map(({qty,price,coupon})=>({qty,price,coupon})),s.orders)
+        assert.deepEqual(read(),current)
+        report.revision=checked.selected
       }else{
         report.outputs=[]
         for(const [sample,a,b] of [[notes,'Rae','Bo'],['Mira shipped the guide. Jules is waiting for legal review.','Mira','Jules'],['Nia finished QA. Theo still needs to sign off.','Nia','Theo']]){
