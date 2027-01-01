@@ -1,8 +1,6 @@
 # Product Lens · DeepSeek Harness 交互插件
 
-**软件又改了一版。我知道还是不对，却说不清怎么改。**
-
-当你能认出满意的结果，却写不出精确的需求时，直接改一个例子给编程助手看。Product Lens 让你先动手试，再决定让 AI 改什么。
+Product Lens 是一款开源的 DeepSeek Harness（DSH）插件，帮你在 AI 写代码前澄清需求。你可以拖动侧栏、试算优惠券叠加规则，或改写一份周报，再把选定的结果交给编程助手。
 
 **[直接体验](https://logisticpm.github.io/product-lens/zh.html)** · [看 30 秒视频](https://logisticpm.github.io/product-lens/Product-Lens-30s-zh.mp4) · [English](README.md)
 
@@ -21,6 +19,22 @@
 **交互控件让你表达怎么改，规则可视化让你看见改了会怎样。** 模型在支持的控件中选择类型、范围、标签和样例。示例结算器会调用与示例后端相同的函数，逐笔重算。项目规则不同时，请用[对比结果](https://logisticpm.github.io/product-lens/zh.html?try=shipping)核对项目实测值。
 
 周报页面仅在改写与历史样例相同时显示[实测回放](evidence/copy.json)。当时的测试脚本明确要求保留栏目名。自定义改写只生成可复制的指令，网页不调用模型，也不会修改文件。中文演示使用译文，插件的固定操作界面为英文，模型可生成中文控件标签和内容。
+
+## 怎么让 AI 编程助手理解我想要的结果？
+
+在 DSH 对话中请助手调用 `product_lens`，例如：
+
+> 我还没决定满件折扣和优惠券能不能叠加。请用同一组订单展示两种规则的实付金额，等我选好再改代码。
+
+在[结算演示](https://logisticpm.github.io/product-lens/zh.html?try=checkout)中切换叠加选项，看看哪些订单受影响。在 DSH 中，把确认的结果交回对话，再让助手实现规则并测试。单击确认不会修改文件。
+
+### 和通用生成式 UI 工具有什么区别？
+
+Product Lens 专门用来澄清需求。助手从布局、结算、文案和结果对比四类预览中选择合适的控件。你可以直接修改示例，把期望的结果交给助手。预览不会自动读取或改动正在运行的应用。
+
+### 需要 API Key 吗？
+
+在线和离线演示都不需要密钥。演示中的周报回放来自已记录的测试。要让模型根据自己的修改生成新结果，请在 DSH 中使用已配置的模型服务，调用可能产生费用。
 
 ## 接入 DeepSeek Harness
 

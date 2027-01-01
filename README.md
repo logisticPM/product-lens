@@ -1,8 +1,6 @@
 # Product Lens for DeepSeek Harness
 
-**“Still wrong.” What do you tell your coding agent next?**
-
-When you can recognize a better result before you can describe it, show one. Product Lens turns a vague request into something you can drag, test or rewrite before your agent changes the app.
+Product Lens is an open-source DeepSeek Harness (DSH) plugin for clarifying requirements before an AI coding agent edits code. Drag a sidebar, test coupon stacking or rewrite a weekly report, then give the agent your chosen example.
 
 **[Try it now](https://logisticpm.github.io/product-lens/)** · [Watch 30 seconds](https://logisticpm.github.io/product-lens/Product-Lens-30s.mp4) · [简体中文](README.zh-CN.md)
 
@@ -21,6 +19,22 @@ No setup or API key for the demo. Prefer a file? [Download the standalone HTML](
 **A control expresses the change. The preview shows its consequences.** The agent picks a supported control, its labels, ranges and examples. The checkout view runs the same calculation as the demo backend for every basket. If your code uses a different policy, ask for measured outputs in [Compare results](https://logisticpm.github.io/product-lens/?try=shipping).
 
 The writing demo replays a [recorded test](evidence/copy.json) only for the matching edit. The test explicitly asked the agent to preserve the headings. Your own edit produces a handoff you can copy. The page never submits your text to a model or edits files.
+
+## How do I show a coding agent what I want?
+
+Ask your agent to use `product_lens` in DSH. For example:
+
+> I haven't decided whether coupons should stack with bulk discounts. Show me the totals for the same orders under both policies. Wait for my choice before editing code.
+
+[Try the checkout preview](https://logisticpm.github.io/product-lens/?try=checkout) to see which orders change. In DSH, return your choice to the chat and ask the agent to implement and test it. Confirming a choice alone does not edit files.
+
+### How does this differ from a general-purpose generative UI tool?
+
+Product Lens focuses on requirements clarification. The agent picks a preview for layout, checkout, writing or outcome comparison. You edit an example and give the agent a concrete target. The preview does not automatically inspect or change a running app.
+
+### Do I need an API key?
+
+The browser and offline demos require no key. The writing demo replays a recorded test. To generate a new result from your own edits, use your configured model provider in DSH. Model calls may incur charges.
 
 ## Launch with DeepSeek Harness
 
