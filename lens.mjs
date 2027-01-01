@@ -1,3 +1,4 @@
+import {repairs} from './repairs.mjs'
 import http from 'node:http'
 import {panel,observe} from './panels.mjs'
 import { randomUUID } from 'node:crypto'
@@ -30,6 +31,7 @@ export function prepare({title, keep = [], scenes}) {
 }
 
 export async function serve(ttl = 1800000) {
+  const fixes = repairs(ttl)
   const records = new Map()
   const files = new Map(['index.html','style.css','ui.js','panel.js'].map((name,i) =>
     [i ? '/'+name : '/', [ ['text/html','text/css'][i] ?? 'text/javascript', readFileSync(new URL('./ui/'+name,import.meta.url)) ]]))
@@ -82,10 +84,12 @@ export async function serve(ttl = 1800000) {
   await new Promise((resolve,reject) => server.once('error',reject).listen(0,'127.0.0.1',resolve))
   const host = '127.0.0.1:'+server.address().port
   const origin = 'http://'+host
-  const purge = () => { for (const [k,r] of records) if (r.expires <= Date.now()) records.delete(k) }
+  const purge = () => { fixes.purge(); for (const [k,r] of records) if (r.expires <= Date.now()) records.delete(k) }
   const timer = setInterval(purge,60000)
   timer.unref()
   return {
+    requestRepair: fixes.issue,
+    repair(owner,id,patch) { return fixes.apply(owner,id,patch,this.open) },
     open(owner,spec) {
       purge()
       check(owner && records.size < 128)
@@ -109,6 +113,6 @@ export async function serve(ttl = 1800000) {
       const mismatches = examples.filter((x,i) => x.expected !== actual[i])
       return {status:mismatches.length ? 'mismatch' : 'matched',source:'agent-reported outputs',mismatches}
     },
-    close() { clearInterval(timer); records.clear(); server.close(); server.closeAllConnections() }
+    close() { clearInterval(timer); fixes.clear(); records.clear(); server.close(); server.closeAllConnections() }
   }
 }
