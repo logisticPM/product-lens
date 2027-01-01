@@ -1,0 +1,92 @@
+{
+  "layout": {
+    "title": "Notebook navigation width",
+    "input": "Notebook sidebar width",
+    "preview": "layout",
+    "controls": [
+      {
+        "key": "width",
+        "label": "Sidebar width (px). The sidebar is capped at 45% of the viewport.",
+        "type": "range",
+        "value": 260,
+        "min": 100,
+        "max": 500
+      }
+    ]
+  },
+  "checkout": {
+    "title": "Adjust the basket discount",
+    "input": "Try it",
+    "preview": "checkout",
+    "controls": [
+      {
+        "key": "minimum",
+        "label": "Items needed for the discount",
+        "type": "range",
+        "value": 6,
+        "min": 1,
+        "max": 100
+      },
+      {
+        "key": "percent",
+        "label": "Discount percent",
+        "type": "range",
+        "value": 10,
+        "min": 0,
+        "max": 100
+      },
+      {
+        "key": "stack",
+        "label": "Combine the discount with coupons",
+        "type": "toggle",
+        "value": false
+      }
+    ],
+    "orders": [
+      {
+        "qty": 1,
+        "price": 500,
+        "coupon": 0
+      },
+      {
+        "qty": 3,
+        "price": 800,
+        "coupon": 300
+      },
+      {
+        "qty": 6,
+        "price": 500,
+        "coupon": 0
+      },
+      {
+        "qty": 6,
+        "price": 500,
+        "coupon": 500
+      },
+      {
+        "qty": 10,
+        "price": 1200,
+        "coupon": 900
+      }
+    ]
+  },
+  "copy": {
+    "title": "How should team recaps be read?",
+    "input": "Recap notes: Rae sent the draft. Bo is waiting for a quote. No launch date was agreed.",
+    "preview": "copy",
+    "controls": [
+      {
+        "key": "result",
+        "label": "Reading style",
+        "type": "cards",
+        "value": "Paragraph: Rae sent the draft; Bo is waiting for a quote; no launch date was agreed.",
+        "choices": [
+          "Paragraph: Rae sent the draft; Bo is waiting for a quote; no launch date was agreed.",
+          "Bullets:\n- Rae sent the draft.\n- Bo is waiting for a quote.\n- No launch date was agreed.",
+          "Headlines only:\nRae: draft sent\nBo: quote pending\nLaunch date: not agreed",
+          "One-line scan: Draft sent (Rae) · Quote pending (Bo) · Launch date not agreed"
+        ]
+      }
+    ]
+  }
+}

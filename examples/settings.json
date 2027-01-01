@@ -1,0 +1,5 @@
+{
+  "layout": {"width":260},
+  "checkout": {"minimum":6,"percent":10,"stack":false},
+  "copy": {"instruction":"Summarize the notes in a paragraph."}
+}

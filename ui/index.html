@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Lens</title><link rel="stylesheet" href="./style.css"></head>
+<body><main>
+<header><strong><i></i> Product Lens</strong><span id="mode">Local session</span></header>
+<p class="label">ONE DECISION</p>
+<h1 id="title">Opening your example…</h1>
+<section id="work" hidden>
+<article><div id="input"></div><p>Current result</p><samp id="current"></samp></article>
+<div id="panel" hidden></div>
+<div id="simple"><h2>Try a result or write your own</h2>
+<div id="choices"></div>
+<label for="edit">What should happen here?</label>
+<textarea id="edit" rows="3" maxlength="800" placeholder="Edit a suggestion or type a different result"></textarea>
+<div id="keep"></div></div>
+<footer><button id="cancel">Skip</button><button id="confirm" disabled>Use this result →</button></footer>
+<p>Suggestions come from the agent. This page changes no code.</p>
+</section>
+<section id="done" hidden><article id="summary"></article>
+<p id="next"></p><button id="copy">Copy follow-up</button> <button id="reset" hidden>Try again</button></section>
+<p id="error" role="alert"></p>
+</main><script src="./panel.js"></script><script src="./ui.js"></script></body></html>

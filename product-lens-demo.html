@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Lens</title><style>*{box-sizing:border-box}
+body{margin:0;background:#f5f5ee;color:#173737;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:740px;padding:0 24px 30px;margin:auto}
+header,footer,strong{display:flex;align-items:center;justify-content:space-between}
+header{height:74px;border-bottom:1px solid #d6dbd1}
+strong{font-size:19px;letter-spacing:-.7px;gap:10px}
+i{display:block;width:24px;height:24px;border:6px solid #126052;border-radius:50%;box-shadow:5px 0 #c6e856}
+span,p{font-size:14px;color:#546762}
+.label{margin:32px 0 8px;font:bold 12px monospace;letter-spacing:2px;color:#166756}
+h1{font:normal clamp(30px,5vw,44px)/1.1 Georgia,serif;letter-spacing:-1px;margin:0 0 22px}
+article{white-space:pre-wrap;background:#123f3a;color:#fff;padding:22px 26px;border-radius:16px;font-size:19px}
+article p{color:#cddfdb;margin:14px 0 0}
+samp{font:600 22px system-ui;color:#dbfa82}
+h2,label{display:block;margin:22px 0 8px;font-size:16px;font-weight:600}
+#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+button,textarea{font:inherit;color:inherit;border-radius:10px;padding:12px 18px;border:1px solid #c6cec7;background:#fff}
+button{cursor:pointer;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+button:hover,button[aria-pressed=true]{background:#e4f5ce;border-color:#397c51}
+textarea{width:100%;resize:vertical}
+#keep,#next{white-space:pre-wrap;font-size:14px;margin:12px 0 20px}
+#confirm,#copy{background:#126052;color:white}
+button:disabled{opacity:.45;cursor:default}
+#error{color:#95391a}
+:focus-visible{outline:3px solid #568dd9;outline-offset:2px}
+.preview{margin-top:18px;white-space:pre-wrap;background:#fff;border:1px solid #d8ded7;border-radius:12px;overflow:hidden}
+.split{display:flex;min-height:155px}
+.split aside{width:min(var(--rail),45%);background:#e2eae8;position:relative;padding:14px}
+.split div{flex:1;padding:14px}
+.split button{position:absolute;top:32%;right:-10px;padding:8px 3px;touch-action:none;cursor:ew-resize;background:#126052;color:white}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}
+th,td{text-align:right;padding:8px;border-bottom:1px solid #eee;font-size:14px}
+th:first-child,td:first-child{text-align:left}
+.changed td:last-child{background:#e4f5ce;font-weight:bold}
+[aria-busy=true]{opacity:.55}
+input,select{accent-color:#126052;font:inherit;padding:6px;max-width:100%;width:100%}
+input[type=checkbox]{width:24px;height:24px}
+.options{display:grid;gap:8px;margin-bottom:14px}
+.options button{text-align:left;font-weight:400}
+#panel .preview:not(.split):not(:has(table)){padding:14px}
+output{color:#126052}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:18px}
+nav a{color:#16473b;padding:7px 10px;text-decoration:none;border-radius:9px;font-size:14px}
+nav a[aria-current],nav a:hover{background:#d6efab}
+@media(max-width:500px){main{padding:0 14px 24px}nav a{padding:7px 6px;font-size:13px}article{padding:16px}th,td{font-size:13px;padding:6px}.split{font-size:14px}}
+main:has(.checkout){max-width:1090px}
+main:has(.checkout) header{height:64px}
+main:has(.checkout) nav{margin-top:12px}
+main:has(.checkout) .label{margin-top:22px}
+main:has(.checkout) h1{margin-bottom:16px}
+main:has(.checkout) article{padding:16px 22px;font-size:17px}
+main:has(.checkout) samp{display:block;font-size:20px;margin-top:4px}
+.checkout{display:grid;grid-template-columns: 40fr 60fr;gap:12px 16px;margin:18px 0 10px}
+.checkout .controls,.checkout .preview{background:white;border:1px solid #dadfd7;border-radius:16px;min-width:0}
+.checkout .controls{grid-area:1/1;padding:22px 26px}
+.checkout .controls h2{margin:0;font-size:19px}
+.checkout .preview{margin:0;grid-area:1/2;display:flex;align-items:stretch}
+.checkout>p{grid-column:1/-1;margin:0;font-size:13px}
+.checkout table{height:100%}
+.checkout th,.checkout td{font-size:16px;padding:12px 16px}
+.checkout th{font-size:14px;color:#506660;background:#edf1eb}
+.checkout td:last-child{font-weight:700}
+.checkout tr:last-child td{border:0}
+.checkout small{display:inline-block;margin-left:10px;background:#f0f3e9;padding:2px 7px;border-radius:5px;color:#41604e;font-size:13px}
+.checkout output{float:right}
+.checkout input[type=range]{padding:0;margin:14px 0 0;cursor:pointer}
+.switch{display:flex;align-items:center;gap:12px;cursor:pointer}
+.switch input[type=checkbox]{appearance:none;background:#647874;border-radius:30px;width:46px;height:27px;flex:none;margin:0;cursor:pointer;padding:4px}
+.switch input:checked{background:#126052}
+.switch input:before{content:'';display:block;width:19px;height:19px;background:white;border-radius:50%}
+.switch input:checked:before{transform:translateX(19px)}
+.checkout td:first-child{font-weight:500}
+.checkout .changed td:last-child{color:#11472a;background:#d8f698}
+@media(max-width:840px){
+.checkout{display:flex;flex-direction:column}
+.checkout .controls{order:-1;padding:14px}
+.checkout label{margin-top:12px;font-size:14px}
+.checkout small{margin:0;display:block;width:fit-content;font-size:11px}
+.checkout th,.checkout td{font-size:13px;padding:7px}
+main:has(.checkout) h1{font-size:28px}
+main:has(.checkout) article,main:has(.checkout) samp{font-size:15px}
+main:has(.checkout) .label{margin-top:15px}
+}
+</style></head>
+<body><main>
+<header><strong><i></i> Product Lens</strong><span id="mode">Local session</span></header><nav><a href="?try=checkout" data-case="checkout">Discounts</a><a href="?try=layout" data-case="layout">Layout</a><a href="?try=copy" data-case="copy">AI writing</a><a href="?try=shipping" data-case="shipping">Compare</a></nav>
+<p class="label">ONE DECISION</p>
+<h1 id="title">Opening your example…</h1>
+<section id="work" hidden>
+<article><div id="input"></div><p>Current result</p><samp id="current"></samp></article>
+<div id="panel" hidden></div>
+<div id="simple"><h2>Try a result or write your own</h2>
+<div id="choices"></div>
+<label for="edit">What should happen here?</label>
+<textarea id="edit" rows="3" maxlength="800" placeholder="Edit a suggestion or type a different result"></textarea>
+<div id="keep"></div></div>
+<footer><button id="cancel">Skip</button><button id="confirm" disabled>Use this result →</button></footer>
+<p>Suggestions come from the agent. This page changes no code.</p>
+</section>
+<section id="done" hidden><article id="summary"></article>
+<p id="next"></p><button id="copy">Copy follow-up</button> <button id="reset" hidden>Try again</button></section>
+<p id="error" role="alert"></p>
+</main><script>
+const samples={"layout":{"title":"Notebook navigation width","input":"Notebook sidebar width","preview":"layout","controls":[{"key":"width","label":"Sidebar width (px). The sidebar is capped at 45% of the viewport.","type":"range","value":260,"min":100,"max":500}]},"checkout":{"title":"Adjust the basket discount","input":"Try it","preview":"checkout","controls":[{"key":"minimum","label":"Items needed for the discount","type":"range","value":6,"min":1,"max":100},{"key":"percent","label":"Discount percent","type":"range","value":10,"min":0,"max":100},{"key":"stack","label":"Combine the discount with coupons","type":"toggle","value":false}],"orders":[{"qty":1,"price":500,"coupon":0},{"qty":3,"price":800,"coupon":300},{"qty":6,"price":500,"coupon":0},{"qty":6,"price":500,"coupon":500},{"qty":10,"price":1200,"coupon":900}]},"copy":{"title":"How should team recaps be read?","input":"Recap notes: Rae sent the draft. Bo is waiting for a quote. No launch date was agreed.","preview":"copy","controls":[{"key":"result","label":"Reading style","type":"cards","value":"Paragraph: Rae sent the draft; Bo is waiting for a quote; no launch date was agreed.","choices":["Paragraph: Rae sent the draft; Bo is waiting for a quote; no launch date was agreed.","Bullets:\n- Rae sent the draft.\n- Bo is waiting for a quote.\n- No launch date was agreed.","Headlines only:\nRae: draft sent\nBo: quote pending\nLaunch date: not agreed","One-line scan: Draft sent (Rae) · Quote pending (Bo) · Launch date not agreed"]}]},"shipping":{"title":"Should this order still ship free?","keep":[{"input":"$60 order without a coupon","expected":"Free shipping"}],"input":"Free shipping starts at $50. A shopper uses a $10 coupon on a $55 order. They now owe $45 before shipping.","current":"$5 shipping","options":["Free shipping","$5 shipping"]}}
+const chosen=new URLSearchParams(location.search).get('try')
+const tab=Object.hasOwn(samples,chosen)?chosen:'checkout'
+window.demoSpec=samples[tab]
+if(tab==='checkout'){
+  window.demoSpec.title='Should coupons stack with discounts?'
+  window.demoSpec.input='Try combining offers. Watch the $120 basket with a $9 coupon.'
+  document.querySelector('.label').textContent='CHECKOUT   /   TRY A RULE'
+}
+document.querySelector('[data-case="'+tab+'"]').setAttribute('aria-current','page')
+function checkout({minimum,percent,stack}, {qty,price,coupon}) {
+  const subtotal = qty * price
+  const discount = qty >= minimum ? Math.round(subtotal * percent / 100) : 0
+  const savings = stack ? discount + coupon : Math.max(discount,coupon)
+  return Math.max(0,subtotal - savings)
+}
+window.previewDemo=(s,value)=>{
+  const start=Object.fromEntries(s.controls.map(c=>[c.key,c.value]))
+  return {rows:s.orders.map(o=>({...o,before:checkout(start,o),after:checkout(value,o)}))}
+}
+
+function mountPanel(s,request) {
+  const el=(tag,parent,content='')=>{
+    const node=document.createElement(tag)
+    node.textContent=content
+    parent.append(node)
+    return node
+  }
+  const state={}
+  const box=$('panel')
+  box.className=s.preview
+  box.hidden=false
+  text('mode',demo?'Offline demo':s.preview==='copy'?'Editable sample':'Example simulator')
+  text('input',s.input)
+  $('current').parentElement.querySelector('p').hidden=true
+  $('simple').hidden=true
+  const result=el('div',box)
+  result.className='preview'
+  const group=el('div',box)
+  group.className='controls'
+  if(s.preview==='checkout'){
+    el('h2',group,'Discount rule')
+    result.setAttribute('aria-live','polite')
+  }
+  if(s.preview==='checkout')el('p',box,'Discount applies to the entire basket at the item threshold. Savings are rounded to cents. Totals stop at zero. This example excludes shipping and tax.')
+  const signals=[]
+  let version=0
+  function render(){
+    const ticket=++version
+    $('confirm').disabled=true
+    $('error').textContent=''
+    for(const f of signals) f()
+    if(![...group.querySelectorAll('input,textarea')].every(c=>c.validity.valid)) return
+    if(s.preview==='layout'){
+      result.style.setProperty('--rail',state.width+'px')
+      const measured=result.querySelector('aside').getBoundingClientRect().width
+      text('current',state.width+'px requested · '+Math.round(measured)+'px rendered · 45% cap')
+    }
+    if(s.preview==='copy') {
+      result.textContent=state.result
+      text('current','Sample output · edit below')
+      if(!state.result.trim()) return
+    }
+    if(s.preview!=='checkout') { $('confirm').disabled=false; return }
+    text('current','Updating totals…')
+    result.setAttribute('aria-busy','true')
+    request({...state}).then(({rows})=>{
+      if(ticket!==version) return
+      result.replaceChildren()
+      const table=el('table',result)
+      const head=el('tr',table)
+      for(const label of ['Sample basket','Before','Now']) el('th',head,label)
+      const money=n=>'$'+(n/100).toFixed(2)
+      for(const r of rows){
+        const tr=el('tr',table)
+        const order=el('td',tr,r.qty+' × '+money(r.price))
+        if(r.coupon)el('small',order,money(r.coupon)+' coupon')
+        el('td',tr,money(r.before))
+        el('td',tr,money(r.after))
+        if(r.before!==r.after) tr.className='changed'
+      }
+      text('current',state.percent+'% off from '+state.minimum+' items · '+(state.stack?'add coupon':'best offer only'))
+      result.removeAttribute('aria-busy')
+      $('confirm').disabled=false
+    }).catch(()=>{if(ticket===version) text('error','Preview unavailable. Refresh this page.')})
+  }
+  if(s.preview==='layout'){
+    result.classList.add('split')
+    const sidebar=el('aside',result,'Notebook\n\nDrafts\n\nArchive')
+    el('div',result,'Field notes\n\nA wider writing pane leaves space to think.')
+    const grip=el('button',sidebar,'⋮')
+    grip.type='button'
+    grip.setAttribute('aria-label','Drag sidebar edge or use arrow keys')
+    const c=s.controls[0]
+    const move=n=>{
+      const input=$('width')
+      input.value=Math.max(c.min,Math.min(c.max,Math.round(n)))
+      input.oninput()
+    }
+    grip.onpointerdown=e=>grip.setPointerCapture(e.pointerId)
+    grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))move(e.clientX-result.getBoundingClientRect().left)}
+    grip.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)) move(state.width+(e.key==='ArrowRight'?1:-1))}
+  }
+  for(const c of s.controls) {
+    state[c.key]=c.value
+    const label=el('label',group,c.label)
+    label.htmlFor=c.key
+    const tag=c.type==='select'?'select':'input'
+    if(c.key==='result'){
+      const options=el(c.type==='cards'?'div':'select',group)
+      options.className='options'
+      const edit=el('textarea',group)
+      edit.id=c.key
+      edit.rows=4
+      edit.maxLength=800
+      edit.value=c.value
+      edit.oninput=()=>{state.result=edit.value;render()}
+      for(const v of c.choices){
+        const item=el(c.type==='cards'?'button':'option',options,v)
+        item.value=v
+        if(c.type==='cards'){
+          item.onclick=()=>{edit.value=v;edit.oninput()}
+          signals.push(()=>item.setAttribute('aria-pressed',String(state.result===v)))
+        }
+      }
+      if(c.type==='select') {
+        options.setAttribute('aria-label','Generated alternatives')
+        options.onchange=()=>{edit.value=options.value;edit.oninput()}
+        signals.push(()=>options.value=state.result)
+      }
+      continue
+    }
+    const input=el(tag,group)
+    input.id=c.key
+    if(c.key==='stack') {
+      if(tag!=='select') {
+        label.className='switch'
+        label.prepend(input)
+      }
+      if(tag==='select'){
+        for(const x of [true,false]) el('option',input,x?'Allow':'Best only').value=String(x)
+        input.value=String(c.value)
+      } else { input.type='checkbox'; input.checked=c.value }
+      input.oninput=()=>{state.stack=tag==='select'?input.value==='true':input.checked;render()}
+    } else {
+      Object.assign(input,{type:c.type,min:c.min,max:c.max,step:1,required:true,value:c.value})
+      const out=el('output',label)
+      signals.push(()=>out.textContent='  ·  '+state[c.key])
+      input.oninput=()=>{state[c.key]=input.valueAsNumber;render()}
+    }
+  }
+  render()
+  return state
+}
+
+const $ = id => document.getElementById(id)
+const demo = window.demoSpec
+let selection
+const token = location.hash.slice(1)
+const text = (id,s) => { $(id).textContent = s }
+if (demo) {
+  text('mode','Offline demo')
+  text('confirm','Review my choice →')
+  text('cancel','Skip')
+  $('work').querySelector('footer + p').textContent='Explore freely. This demo never changes your code.'
+}
+async function update(action) {
+  try {
+    const value = selection ?? $('edit').value
+    const r = demo ? {spec:demo,expected:value,status:({view:'pending',confirm:'confirmed',cancel:'cancelled'})[action]}
+      : await fetch('/lens',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,value,token})}).then(r => r.json())
+    const s = r.spec
+    text('title',s.title)
+    $('work').hidden = r.status !== 'pending'
+    $('done').hidden = !$('work').hidden
+    if (r.status === 'pending') {
+      if(s.preview){
+        selection=mountPanel(s,async value=>{
+          if(demo) return window.previewDemo(s,value)
+          const response=await fetch('/lens',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,action:'preview',value})})
+          return (await response.json()).live
+        })
+        return
+      }
+      text('input',s.input)
+      text('current',s.current)
+      for (const candidate of s.options) {
+        const b = document.createElement('button')
+        b.textContent = candidate
+        b.onclick = () => {
+          $('edit').value = candidate
+          $('edit').oninput()
+          $('edit').focus()
+        }
+        $('choices').append(b)
+      }
+      text('keep',s.keep.map(k => 'Keep unchanged   ·   '+k.input+' → '+k.expected).join('\n'))
+      return
+    }
+    const confirmed = r.status === 'confirmed'
+    const result = !confirmed ? 'Skipped. No change requested.' : s.preview ?
+      [s.preview==='checkout'?'Your checkout rule':s.input,...Object.entries(r.expected.selected??r.expected).map(([key,v])=>s.controls.find(c=>c.key===key).label+' → '+(key==='stack'?(v?'Yes':'No'):key==='percent'?v+'%':v))].join('\n') :
+      [s.input+' → '+r.expected,...s.keep.map(k=>'Keep: '+k.input+' → '+k.expected)].join('\n')
+    text('summary',result)
+    const follow = demo ? 'Implement the following choice and test it on boundary cases. Preserve unrelated behavior.\n'+result+(s.preview==='checkout'?'\nApply the discount to the whole basket at or above the threshold. Round savings to cents. If combining is off, use the larger saving. Never charge less than zero.':'') : 'Continue with product_lens id '+r.id+'. Collect the outcome, implement it and verify the change.'
+    if(demo && confirmed)text('copy','Copy for my agent')
+    text('next',demo ? (confirmed?'Copy your choice into your coding chat. Ask the agent to apply it and test the result.':'No changes made.') : 'Paste this into the same Harness chat to continue.\n'+follow)
+    $('copy').hidden = !confirmed
+    $('copy').onclick = async () => {
+      try { await navigator.clipboard.writeText(follow); text('copy','Copied') }
+      catch { text('next',follow) }
+    }
+    $('reset').hidden = !demo
+    $('reset').onclick = () => location.reload()
+  } catch { text('error','Cannot reach this Lens. Refresh or ask the agent for a fresh link.') }
+}
+$('edit').oninput = () => {
+  $('confirm').disabled = !$('edit').value.trim()
+  for (const b of $('choices').children) b.setAttribute('aria-pressed',String(b.textContent === $('edit').value))
+}
+$('confirm').onclick = () => update('confirm')
+$('cancel').onclick = () => update('cancel')
+update('view')
+</script></body></html>

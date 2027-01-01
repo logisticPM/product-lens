@@ -1,0 +1,63 @@
+{
+  "model": "deepseek-flash",
+  "tools": [
+    "product_lens",
+    "product_lens",
+    "write_settings"
+  ],
+  "usage": [
+    {
+      "inputTokens": 212,
+      "outputTokens": 209,
+      "cacheReadTokens": 896,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1317
+    },
+    {
+      "inputTokens": 211,
+      "outputTokens": 85,
+      "cacheReadTokens": 1152,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1448
+    },
+    {
+      "inputTokens": 220,
+      "outputTokens": 56,
+      "cacheReadTokens": 1280,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1556
+    },
+    {
+      "inputTokens": 211,
+      "outputTokens": 48,
+      "cacheReadTokens": 1536,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1795
+    },
+    {
+      "inputTokens": 148,
+      "outputTokens": 83,
+      "cacheReadTokens": 1664,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1895
+    }
+  ],
+  "selected": {
+    "minimum": 8,
+    "percent": 15,
+    "stack": true
+  },
+  "change": {
+    "minimum": 8,
+    "percent": 15,
+    "stack": true
+  },
+  "totals": [
+    "$5.00",
+    "$21.00",
+    "$30.00",
+    "$25.00",
+    "$93.00"
+  ],
+  "checks": 12
+}

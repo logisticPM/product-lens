@@ -1,0 +1,77 @@
+{
+  "model": "deepseek-flash",
+  "tools": [
+    "product_lens",
+    "product_lens",
+    "write_settings"
+  ],
+  "usage": [
+    {
+      "inputTokens": 252,
+      "outputTokens": 215,
+      "cacheReadTokens": 768,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1235
+    },
+    {
+      "inputTokens": 136,
+      "outputTokens": 141,
+      "cacheReadTokens": 1152,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1429
+    },
+    {
+      "inputTokens": 209,
+      "outputTokens": 63,
+      "cacheReadTokens": 1280,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1552
+    },
+    {
+      "inputTokens": 244,
+      "outputTokens": 108,
+      "cacheReadTokens": 1408,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1760
+    },
+    {
+      "inputTokens": 241,
+      "outputTokens": 93,
+      "cacheReadTokens": 1536,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1870
+    },
+    {
+      "inputTokens": 97,
+      "outputTokens": 22,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 119
+    },
+    {
+      "inputTokens": 91,
+      "outputTokens": 16,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 107
+    },
+    {
+      "inputTokens": 90,
+      "outputTokens": 16,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 106
+    }
+  ],
+  "selected": {
+    "result": "Done: Rae sent the draft.\nPending: Bo is waiting for a quote. No launch date agreed."
+  },
+  "change": {
+    "instruction": "Summarize team recap notes for quick scanning. Group items under the exact headings 'Done:' and 'Pending:', each on its own line, keeping the notes' wording. Put completed items under 'Done:' and things still waiting or undecided under 'Pending:'. Do not add headings that have no items, and do not invent facts."
+  },
+  "outputs": [
+    "Done: Rae sent the draft.\nPending: Bo is waiting for a quote. No launch date was agreed.",
+    "Done: Mira shipped the guide.\nPending: Jules is waiting for legal review.",
+    "Done: Nia finished QA.\nPending: Theo still needs to sign off."
+  ]
+}

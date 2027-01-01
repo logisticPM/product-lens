@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-product-lens
+      name: ./index.mjs

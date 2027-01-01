@@ -1,0 +1,56 @@
+{
+  "model": "deepseek-flash",
+  "tools": [
+    "product_lens",
+    "product_lens",
+    "write_settings"
+  ],
+  "usage": [
+    {
+      "inputTokens": 228,
+      "outputTokens": 102,
+      "cacheReadTokens": 768,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1098
+    },
+    {
+      "inputTokens": 254,
+      "outputTokens": 68,
+      "cacheReadTokens": 896,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1218
+    },
+    {
+      "inputTokens": 253,
+      "outputTokens": 62,
+      "cacheReadTokens": 1024,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1339
+    },
+    {
+      "inputTokens": 248,
+      "outputTokens": 40,
+      "cacheReadTokens": 1152,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1440
+    },
+    {
+      "inputTokens": 177,
+      "outputTokens": 61,
+      "cacheReadTokens": 1280,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1518
+    }
+  ],
+  "selected": {
+    "width": 207
+  },
+  "change": {
+    "width": 207
+  },
+  "measured": {
+    "360": 162,
+    "723": 207,
+    "1200": 207
+  }
+}
