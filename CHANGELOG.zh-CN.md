@@ -1,3 +1,11 @@
+# Product Lens v1.0.3 · 说不清怎么改？直接试给 AI 看
+
+[直接改写第五种周报](https://logisticpm.github.io/product-lens/zh.html) · [拖动侧栏](https://logisticpm.github.io/product-lens/zh.html?try=layout) · [试一条业务规则](https://logisticpm.github.io/product-lens/zh.html?try=checkout)
+
+调整控件，把含糊的要求变成具体选择。切换规则，立即看到不同样例的变化。中英文演示无需安装或密钥。只有与已测样例匹配时才显示历史回放。自定义改写可以复制给编程助手。
+
+使用插件时解压 product-lens-1.0.3-source.zip，配置 DSH 后运行 `npm start`。建议使用 Node 24.24.0，详见[中文文档](https://github.com/logisticPM/product-lens/blob/main/README.zh-CN.md)。
+
 # Product Lens V1 首次开源发布 · v1.0.2
 
 商品打九折后，还可以再用优惠券吗？打开中文离线演示，切换一次开关，看同一笔订单的实付金额从 $108 变成 $99。

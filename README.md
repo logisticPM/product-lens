@@ -1,19 +1,26 @@
 # Product Lens for DeepSeek Harness
 
-[简体中文](README.zh-CN.md) · [中文演示](product-lens-demo-zh.html) · [中文视频](assets/Product-Lens-30s-zh.mp4)
+**“Still wrong.” What do you tell your coding agent next?**
 
-**Would you charge $108 or $99?** Try a checkout rule, see who pays more and give your coding agent a concrete decision.
+When you can recognize a better result before you can describe it, show one. Product Lens turns a vague request into something you can drag, test or rewrite before your agent changes the app.
 
-[Watch the 30-second demo](assets/Product-Lens-30s.mp4) · [Download the offline demo](product-lens-demo.html) · [Research notes](RESEARCH.md)
+**[Try it now](https://logisticpm.github.io/product-lens/)** · [Watch 30 seconds](https://logisticpm.github.io/product-lens/Product-Lens-30s.mp4) · [简体中文](README.zh-CN.md)
 
-![Checkout preview with the $120 basket dropping from $108 to $99 when both offers apply](assets/discounts.png)
+No setup or API key for the demo. Prefer a file? [Download the standalone HTML](https://github.com/logisticPM/product-lens/releases/latest/download/product-lens-demo.html).
 
-## First minute
+[![Drag a sidebar, toggle a business rule and edit a fifth draft](assets/overview.png)](https://logisticpm.github.io/product-lens/)
 
-1. Open [product-lens-demo.html](product-lens-demo.html). On GitHub, use **Download raw file**, then open the saved HTML in your browser. No server, installation or API key required.
-2. Turn on **Combine the discount with coupons**. Watch the last basket drop from **$108 to $99**.
-3. Set **Discount percent** to 15 and **Items needed** to 8. The last basket now costs **$93**. The six-item order loses the bulk discount.
-4. Click **Review my choice**, then **Copy for my agent**. The demo only prepares text. You decide whether to paste it into your coding chat.
+## What are you trying to change?
+
+| What you know | What to try | What your agent gets |
+| --- | --- | --- |
+| “The sidebar takes too much space.” | [Drag the divider](https://logisticpm.github.io/product-lens/?try=layout). Watch the rendered width. | An exact size. The sample still caps it at 45% on narrow screens. |
+| “I’m unsure how these rules interact.” | [Test a rule](https://logisticpm.github.io/product-lens/?try=checkout). Switch on coupon stacking. Compare the **Before** and **Now** columns. | A threshold, a percentage and a stacking policy. Two totals change while the $27 basket stays put. |
+| “None of those drafts work for me.” | [Edit a fifth version](https://logisticpm.github.io/product-lens/). Try **Done / Pending** and replay the next report. | An example of the output you want, ready to turn into a reusable instruction. |
+
+**A control expresses the change. The preview shows its consequences.** The agent picks a supported control, its labels, ranges and examples. The checkout view runs the same calculation as the demo backend for every basket. If your code uses a different policy, ask for measured outputs in [Compare results](https://logisticpm.github.io/product-lens/?try=shipping).
+
+The writing demo replays a [recorded test](evidence/copy.json) only for the matching edit. The test explicitly asked the agent to preserve the headings. Your own edit produces a handoff you can copy. The page never submits your text to a model or edits files.
 
 ## Launch with DeepSeek Harness
 
@@ -27,13 +34,14 @@ npm start
 
 No npm install needed. This opens DSH Web with the plugin for this session. The plugin has no runtime npm dependencies. Model calls use your existing provider configuration and may incur charges. Tested with Node 24 and DSH Web 0.4.0-alpha.1 on Windows.
 
-Paste this into the local DSH chat in a **disposable source copy**.
+Open a disposable copy of the [source release](https://github.com/logisticPM/product-lens/releases/latest/download/product-lens-1.0.3-source.zip). Run the command above from that folder. Try this in DSH.
 
-> Inspect examples/settings.json and examples/shop.mjs. I want to reward bigger baskets but I’m unsure about the threshold and coupon stacking. Use product_lens with the checkout preview. Include 10 items at $12 each with a $9 coupon. Wait for my choice. Then update only the checkout section and test the boundaries.
+> I’m building a team update tool. It’s hard to see what needs follow-up. Inspect examples/settings.json and examples/app.mjs. Use product_lens with a copy preview for these notes: Rae sent the draft. Bo is waiting for a quote. No launch date was agreed. Let me edit an example first. After I confirm, change only copy.instruction and verify the behavior with new notes.
 
-Open the private link on the same machine. Choose a rule, click **Use this result**, then paste **Copy follow-up** into the same chat. The agent should edit and test the example. Check the diff and test output before accepting. Confirmation alone never changes files.
+Open the private link on the same machine. Choose **Use this result**, then **Copy follow-up** and paste into the same chat. Check the diff and the output on new inputs. Confirmation alone never changes files. Use the [web demo](https://logisticpm.github.io/product-lens/) if you only want to explore.
 
 ### Use your own project
+
 
 From a trusted project, run this with the actual absolute path to the extracted plugin.
 
@@ -41,7 +49,7 @@ From a trusted project, run this with the actual absolute path to the extracted 
 dsh web --patch "/absolute/path/to/product-lens/local.yml" --host 127.0.0.1
 ```
 
-For an npm archive, install in a separate empty folder using `npm install --ignore-scripts /path/to/dsh-product-lens-1.0.2.tgz`. Pass the absolute path to `node_modules/dsh-product-lens/cordis.patch.yml` instead. Load one patch only. Restart without it to remove the tool.
+For an npm archive, install in a separate empty folder using `npm install --ignore-scripts /path/to/dsh-product-lens-1.0.3.tgz`. Pass the absolute path to `node_modules/dsh-product-lens/cordis.patch.yml` instead. Load one patch only. Restart without it to remove the tool.
 
 ### If you get stuck
 

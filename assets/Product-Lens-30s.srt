@@ -1,36 +1,36 @@
 1
-00:00:00,000 --> 00:00:03,800
-A $120 order, 10% off, and a $9 coupon.
-Would you charge $108 or $99?
+00:00:00,000 --> 00:00:03,333
+My app still felt wrong. How do I tell the AI what to change?
 
 2
-00:00:03,800 --> 00:00:07,400
-DeepSeek generated controls and five baskets
-to help me decide.
+00:00:03,333 --> 00:00:08,100
+“A little narrower” becomes 180 pixels when I drag the divider.
 
 3
-00:00:07,400 --> 00:00:10,100
-The best offer wins. The shopper pays $108.
+00:00:08,100 --> 00:00:10,500
+What if two discounts can apply together?
 
 4
-00:00:10,100 --> 00:00:14,200
-Combine the offers and the total drops to $99.
+00:00:10,500 --> 00:00:13,900
+Two totals change. The basket without a coupon stays at $27.
 
 5
-00:00:14,200 --> 00:00:17,767
-At 15% off, the same order costs $93.
+00:00:13,900 --> 00:00:16,800
+Four versions of a team update. I wanted a fifth.
 
 6
-00:00:17,767 --> 00:00:22,333
-Raise the minimum to eight items.
-The six-item basket loses its discount.
+00:00:16,800 --> 00:00:20,400
+I edited one example to separate Done from Pending.
 
 7
-00:00:22,333 --> 00:00:26,433
-Review the rule and copy it to your agent
-to implement and test.
+00:00:20,400 --> 00:00:23,200
+In a recorded test, we asked the coding agent to preserve the headings.
 
 8
-00:00:26,433 --> 00:00:30,000
-Try Product Lens for DeepSeek Harness.
-Open product-lens-demo.html.
+00:00:23,200 --> 00:00:26,467
+New notes. The updated app kept the structure.
+
+9
+00:00:26,467 --> 00:00:30,000
+Try Product Lens for DeepSeek Harness. No key needed for the demo.
+

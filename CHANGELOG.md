@@ -1,3 +1,13 @@
+# Product Lens v1.0.3 · Show your coding agent what you mean
+
+[Try it now](https://logisticpm.github.io/product-lens/) · [中文体验](https://logisticpm.github.io/product-lens/zh.html) · [30-second video](https://logisticpm.github.io/product-lens/Product-Lens-30s.mp4) · [中文视频](https://logisticpm.github.io/product-lens/Product-Lens-30s-zh.mp4)
+
+- [Drag a divider](https://logisticpm.github.io/product-lens/?try=layout) and give your agent an exact width.
+- [Toggle a business rule](https://logisticpm.github.io/product-lens/?try=checkout) and compare the affected examples side by side.
+- Edit a team update. Replay a recorded run for the matching example, or copy your own edit into a coding chat.
+
+The browser demo runs locally and never writes code. For the plugin, extract product-lens-1.0.3-source.zip and run `npm start` with DSH configured. DSH 0.4.0-alpha.1 requires Node `^24.22.3 || >=26.13.1`. Tested with 24.24.0. See the [setup guide](https://github.com/logisticPM/product-lens#launch-with-deepseek-harness).
+
 # Product Lens V1 · v1.0.2
 
 中文用户可下载 product-lens-demo-zh.html 和 Product-Lens-30s-zh.mp4。源码内附 README.zh-CN.md。

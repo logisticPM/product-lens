@@ -1,21 +1,29 @@
 # Product Lens · DeepSeek Harness 交互插件
 
-[English](README.md) · [30 秒中文视频](assets/Product-Lens-30s-zh.mp4) · [中文离线演示](product-lens-demo-zh.html)
+**软件又改了一版。我知道还是不对，却说不清怎么改。**
 
-**同一笔 $120 的订单，顾客应该付 $108 还是 $99？** 拿不准时，先动手试试。Product Lens 让你在 AI 写代码之前看到选择对不同订单的影响。
+当你能认出满意的结果，却写不出精确的需求时，直接改一个例子给编程助手看。Product Lens 让你先动手试，再决定让 AI 改什么。
 
-![打开叠加开关后，最后一笔订单实付从 108 美元变为 99 美元](assets/discounts-zh.png)
+**[直接体验](https://logisticpm.github.io/product-lens/zh.html)** · [看 30 秒视频](https://logisticpm.github.io/product-lens/Product-Lens-30s-zh.mp4) · [English](README.md)
 
-## 第一次体验
+网页体验无需安装、账号或 API Key。也可以[下载单文件离线演示](https://github.com/logisticPM/product-lens/releases/latest/download/product-lens-demo-zh.html)。
 
-1. 下载并用浏览器打开 `product-lens-demo-zh.html`。在 GitHub 文件页选择 Download raw file。无需服务器、模型或密钥。
-2. 打开「允许折扣和优惠券叠加」。看最后一笔订单，$120 打九折后再减 $9，顾客只需付 $99。
-3. 把优惠比例调到 15%，再把门槛提高到 8 件。买 10 件的顾客付 $93，买 6 件的顾客失去满件折扣。
-4. 点「查看我的选择」，再点「复制给编程助手」。你可以自行决定是否把它粘贴到编程对话中。离线演示不会修改文件。
+[![拖动布局、切换业务规则、改写一个示例](assets/overview-zh.png)](https://logisticpm.github.io/product-lens/zh.html)
 
-还可以拖动笔记侧栏、改写 AI 摘要，或输入候选结果之外的答案。中文离线版使用翻译后的示例，真实插件的固定操作界面为英文，模型可生成中文标题、控件标签和内容。
+## 哪个细节最难说清楚？
+
+| 你的想法 | 直接试一试 | 交给 AI 的内容 |
+| --- | --- | --- |
+| “侧栏再窄一点。” | [拖动分隔线](https://logisticpm.github.io/product-lens/zh.html?try=layout)，看右侧写作空间如何变化。 | 具体宽度。示例在窄屏仍保留 45% 的上限。 |
+| “两种优惠一起用，谁会受到影响？” | [试一条业务规则](https://logisticpm.github.io/product-lens/zh.html?try=checkout)，打开叠加开关，对照调整前后两列。两笔实付变化，没用券的那笔仍是 $27。 | 满件门槛、优惠比例、是否叠加。 |
+| “四种周报都不太对。” | [直接改写第五种](https://logisticpm.github.io/product-lens/zh.html)，试试「已完成 / 待跟进」，再看下一份周报。 | 一条输入和理想输出，供编程助手提炼生成规则。 |
+
+**交互控件让你表达怎么改，规则可视化让你看见改了会怎样。** 模型在支持的控件中选择类型、范围、标签和样例。示例结算器会调用与示例后端相同的函数，逐笔重算。项目规则不同时，请用[对比结果](https://logisticpm.github.io/product-lens/zh.html?try=shipping)核对项目实测值。
+
+周报页面仅在改写与历史样例相同时显示[实测回放](evidence/copy.json)。当时的测试脚本明确要求保留栏目名。自定义改写只生成可复制的指令，网页不调用模型，也不会修改文件。中文演示使用译文，插件的固定操作界面为英文，模型可生成中文控件标签和内容。
 
 ## 接入 DeepSeek Harness
+
 
 插件自身支持 Node 22+，但 DSH 0.4.0-alpha.1 要求 Node 版本满足 `^24.22.3 || >=26.13.1`。本次使用 24.24.0。先用 `node -v` 确认版本。
 
@@ -27,13 +35,14 @@
 npm start
 ```
 
-第一次请在解压的示例副本中使用。可以直接把下面这段话发给 DSH。
+在[源码包](https://github.com/logisticPM/product-lens/releases/latest/download/product-lens-1.0.3-source.zip)的解压副本中启动后，可以直接对 DSH 说：
 
-> 请查看 examples/settings.json 和 examples/shop.mjs。我想鼓励顾客多买一些，但还没想好门槛和优惠券能否叠加。请用 product_lens 的 checkout 预览，生成中文控件，并包含一笔买 10 件、每件 $12、优惠券 $9 的订单。等我确认后，只修改 checkout 配置并测试门槛前后和优惠券叠加的情况。
+> 我在做周报工具，看完还是不清楚哪些事情需要跟进。请查看 examples/settings.json 和 examples/app.mjs，用 product_lens 的 copy 预览让我先改一条例子。记录是「小芮发了初稿，小博在等报价，发布日期未定」。确认后只改 copy.instruction，再换一批记录验证。
 
-在同一台电脑打开私有链接，选定规则后点击 **Use this result**，再用 **Copy follow-up** 把后续指令粘回原对话。等 Agent 修改后，检查源码差异与测试结果。使用真实模型可能产生费用。
+在同一台电脑打开私有链接，选定后点 **Use this result**，再点 **Copy follow-up**，把指令粘回原对话。检查源码差异与新样本。真实模型可能产生费用。
 
 ### 在自己的项目中使用
+
 
 在受信任的项目目录运行以下命令，把路径换成插件文件的真实绝对路径。只加载一个补丁。重启时去掉补丁即可停用。
 
@@ -41,7 +50,7 @@ npm start
 dsh web --patch "/absolute/path/to/product-lens/local.yml" --host 127.0.0.1
 ```
 
-也可以在独立空目录中执行 `npm install --ignore-scripts /path/to/dsh-product-lens-1.0.2.tgz`，再将上面的路径换成 `node_modules/dsh-product-lens/cordis.patch.yml` 的绝对路径。
+也可以在独立空目录中执行 `npm install --ignore-scripts /path/to/dsh-product-lens-1.0.3.tgz`，再将上面的路径换成 `node_modules/dsh-product-lens/cordis.patch.yml` 的绝对路径。
 
 ## 常见问题与边界
 

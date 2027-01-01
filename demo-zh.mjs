@@ -1,14 +1,17 @@
 // Render only bundled, fixed demo copy. No model output or user text is translated at runtime.
 export function chineseDemo(html) {
   const words = {
+    '“A little narrower” is hard to measure.':'“再窄一点”到底是多少？',
+    'Drag the divider. Stop when the writing area feels right.':'拖动分隔线，直到写作区域看起来正合适。','DIRECT ADJUSTMENT':'直接调整',
+
     'lang="en"':'lang="zh-CN"',
     'Offline demo':'离线体验',
     'Local session':'本地会话',
-    '>Discounts<':'>折扣规则<','>Layout<':'>页面布局<','>AI writing<':'>AI 写作<','>Compare<':'>结果对比<',
+    '>Test a rule<':'>试一条业务规则<','>Drag a layout<':'>拖动布局<','>Edit an example<':'>改一个例子<','>Compare results<':'>对比结果<',
     'ONE DECISION':'试一试','CHECKOUT   /   TRY A RULE':'结算预览   /   调整规则',
     'Opening your example…':'正在打开示例…',
     'Should coupons stack with discounts?':'商品打折后，还能再用优惠券吗？',
-    'Try combining offers. Watch the $120 basket with a $9 coupon.':'打开优惠叠加开关，看看最后一笔 $120 的订单用券后要付多少。',
+    'Turn on combining. Compare the last two baskets. Which customers benefit?':'打开叠加开关，对比最后两笔订单。哪些顾客会受益？',
     'Discount rule':'折扣规则','Items needed for the discount':'满几件开始打折','Discount percent':'优惠比例（%）',
     'Combine the discount with coupons':'允许折扣和优惠券叠加',
     'Discount applies to the entire basket at the item threshold. Savings are rounded to cents. Totals stop at zero. This example excludes shipping and tax.':'达到件数门槛后，整单享受优惠。优惠金额四舍五入到美分，实付最低为零。示例不含运费与税费。',
