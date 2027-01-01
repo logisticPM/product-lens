@@ -1,10 +1,24 @@
 # Product Lens · DeepSeek Harness 交互插件
 
-Product Lens 是一款开源的 DeepSeek Harness（DSH）插件，帮你在 AI 写代码前澄清需求。你可以拖动侧栏、试算优惠券叠加规则，或改写一份周报，再把选定的结果交给编程助手。
+**Product Lens 正在成为自然语言与代码之间的自适应交互层。** 它是一款开源的 DeepSeek Harness 插件。需求清楚时，编程助手可以直接改代码。拿不准时，助手可以让你试算一条业务规则、拖动侧栏或改写一段 AI 输出，再按你确认的结果实施和验证。
 
 **[直接体验](https://logisticpm.github.io/product-lens/zh.html)** · [看 30 秒视频](https://logisticpm.github.io/product-lens/Product-Lens-30s-zh.mp4) · [English](README.md)
 
 网页体验无需安装、账号或 API Key。也可以[下载单文件离线演示](https://github.com/logisticPM/product-lens/releases/latest/download/product-lens-demo-zh.html)。
+
+## 只改你想改的部分
+
+已经选好满 8 件、优惠 15%、允许叠券，又想看看 12% 的效果？在同一个 DSH 对话里试试这两句话。
+
+> 请用 product_lens 打开结算预览。满 8 件优惠 15%，允许叠券。用虚构的 7、8、9 件订单展示差别，先等我确认。
+
+点 **Use this result**，复制页面提供的后续消息回原对话，把下面的要求一起发给助手。
+
+> 先读回我确认的结果。用这份预览的 id 和 changes 只把折扣改到 12%，保留我的门槛、叠券选择和订单。先给我看新预览，不要改代码。
+
+在新预览里核对保留的值。确认后，助手才能据此修改你的项目。也可以取消新草稿，继续使用上次确认的方案。此功能需要安装插件，在线演示只有单次预览。
+
+**自适应的边界**　模型决定是否提问、选哪种预览和提供哪些样例。插件提供受限控件、校验和会话内的确认记录。实际项目的源码修改和测试由编程助手完成。当前版本没有自动接管任意运行中的网页。参见[公开实验与限制](RESEARCH.md#v104)。
 
 [![拖动布局、切换业务规则、改写一个示例](assets/overview-zh.png)](https://logisticpm.github.io/product-lens/zh.html)
 
@@ -49,7 +63,7 @@ Product Lens 专门用来澄清需求。助手从布局、结算、文案和结�
 npm start
 ```
 
-在[源码包](https://github.com/logisticPM/product-lens/releases/latest/download/product-lens-1.0.3-source.zip)的解压副本中启动后，可以直接对 DSH 说：
+在[源码包](https://github.com/logisticPM/product-lens/releases/download/v1.0.4/product-lens-1.0.4-source.zip)的解压副本中启动后，可以直接对 DSH 说：
 
 > 我在做周报工具，看完还是不清楚哪些事情需要跟进。请查看 examples/settings.json 和 examples/app.mjs，用 product_lens 的 copy 预览让我先改一条例子。记录是「小芮发了初稿，小博在等报价，发布日期未定」。确认后只改 copy.instruction，再换一批记录验证。
 
@@ -64,7 +78,12 @@ npm start
 dsh web --patch "/absolute/path/to/product-lens/local.yml" --host 127.0.0.1
 ```
 
-也可以在独立空目录中执行 `npm install --ignore-scripts /path/to/dsh-product-lens-1.0.3.tgz`，再将上面的路径换成 `node_modules/dsh-product-lens/cordis.patch.yml` 的绝对路径。
+也可以在独立空目录中执行 `npm install --ignore-scripts /path/to/dsh-product-lens-1.0.4.tgz`，再将上面的路径换成 `node_modules/dsh-product-lens/cordis.patch.yml` 的绝对路径。
+
+## 给插件开发者
+
+- 在同一会话中用已确认的布局或结算预览 id 和 changes 修改参数，例如 `{"id":"<id>","changes":"{\"percent\":12}"}`。同一份方案只能有一个待确认的修订。新建独立方案仍可用 spec。
+- 预览返回 `needs_input` 时，只用最新的 id 和 fixes 补充列出的字段。金额修复需明确标注单位，如 `cents 250` 或 `USD 2.50`。缺少数据时请询问用户。未完成的修复会在 30 分钟后失效。
 
 ## 常见问题与边界
 

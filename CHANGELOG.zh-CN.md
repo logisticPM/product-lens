@@ -1,3 +1,10 @@
+# Product Lens v1.0.4 · 保留已确认的选择
+
+- 同一会话可单独修改已确认的布局或结算参数。其他选择和示例订单保持不变。
+- 补齐无效字段时保留已验证的输入，金额必须注明单位。
+- 阻止并发覆盖、过期修订和跨会话误用。
+- 更新中英文使用指南及公开实验记录。
+
 # Product Lens v1.0.3 · 说不清怎么改？直接试给 AI 看
 
 [直接改写第五种周报](https://logisticpm.github.io/product-lens/zh.html) · [拖动侧栏](https://logisticpm.github.io/product-lens/zh.html?try=layout) · [试一条业务规则](https://logisticpm.github.io/product-lens/zh.html?try=checkout)
