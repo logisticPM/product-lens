@@ -116,9 +116,16 @@ body{font-family:"Microsoft YaHei",system-ui,sans-serif}h1{font-family:inherit;f
 .intro header{height:58px}
 .intro #mode{font-size:12px}
 }
+
+@media(max-width:580px){
+  main nav{display:grid;grid-template-columns:1fr 1fr}
+  main nav a{font-size:14px;text-align:center;background:#e8ede3}
+  .intro nav a.locale{position:absolute;top:12px;right:16px;background:transparent}
+  .intro #mode{display:none}
+}
 </style></head>
 <body><main>
-<header><strong><i></i> Product Lens</strong><span id="mode">本地会话</span></header><nav><a href="?try=copy" data-case="copy">AI 写作</a><a href="?try=checkout" data-case="checkout">折扣规则</a><a href="?try=layout" data-case="layout">页面布局</a><a href="?try=shipping" data-case="shipping">结果对比</a></nav>
+<header><strong><i></i> Product Lens</strong><span id="mode">本地会话</span></header><nav><a href="?try=copy" data-case="copy">改一个例子</a><a href="?try=checkout" data-case="checkout">试一条业务规则</a><a href="?try=layout" data-case="layout">拖动布局</a><a href="?try=shipping" data-case="shipping">对比结果</a></nav>
 <p class="label">试一试</p>
 <h1 id="title">正在打开示例…</h1>
 <section id="work" hidden>
@@ -140,9 +147,14 @@ const samples={"layout":{"title":"笔记侧栏应该多宽？","input":"拖动�
 const chosen=new URLSearchParams(location.search).get('try')
 const tab=Object.hasOwn(samples,chosen)?chosen:'copy'
 window.demoSpec=samples[tab]
+if(tab==='layout'){
+  window.demoSpec.title='“再窄一点”到底是多少？'
+  window.demoSpec.input='拖动分隔线，直到写作区域看起来正合适。'
+  document.querySelector('.label').textContent='直接调整'
+}
 if(tab==='checkout'){
   window.demoSpec.title='商品打折后，还能再用优惠券吗？'
-  window.demoSpec.input='打开优惠叠加开关，看看最后一笔 $120 的订单用券后要付多少。'
+  window.demoSpec.input='打开叠加开关，对比最后两笔订单。哪些顾客会受益？'
   document.querySelector('.label').textContent='结算预览   /   调整规则'
 }
 document.querySelector('[data-case="'+tab+'"]').setAttribute('aria-current','page')
@@ -183,8 +195,8 @@ function firstRun(spec,record) {
   const sample=t(record.selected.result,'已完成：小芮发出了初稿。\n待跟进：小博还在等报价，发布日期未定。')
   const title=t('Know what feels wrong, but can’t explain the fix?','知道哪里不对，却说不清怎么改？')
   heading.textContent=title
-  el('brief').textContent=t('You’re building a weekly update tool. All four drafts bury what needs follow-up. Edit one to show your coding agent what you mean.','你在做一款周报工具。AI 给了四种写法，你还是看不出哪些事需要跟进。直接改一条，给编程助手看。')
-  root.querySelector('h2').textContent=t('Four drafts from DeepSeek','DeepSeek 生成的四种写法')
+  el('brief').textContent=t('Edit a report, drag a sidebar or test a business rule. Show your coding agent the result you want.','改一条周报、拖动侧栏，或切换业务规则看谁受影响。把你想要的结果直接展示给编程助手。')
+  root.querySelector('h2').textContent=t('Which tasks still need follow-up?','看完周报，哪些事还需要跟进？')
   root.querySelector('label').textContent=t('Your version','你的版本')
   el('example').textContent=t('Try Done / Pending','试试「已完成 / 待跟进」')
   el('back').textContent=t('← Keep editing','← 继续编辑')

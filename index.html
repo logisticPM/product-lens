@@ -116,9 +116,16 @@ main:has(.checkout) .label{margin-top:15px}
 .intro header{height:58px}
 .intro #mode{font-size:12px}
 }
+
+@media(max-width:580px){
+  main nav{display:grid;grid-template-columns:1fr 1fr}
+  main nav a{font-size:14px;text-align:center;background:#e8ede3}
+  .intro nav a.locale{position:absolute;top:12px;right:16px;background:transparent}
+  .intro #mode{display:none}
+}
 </style></head>
 <body><main>
-<header><strong><i></i> Product Lens</strong><span id="mode">Local session</span></header><nav><a href="?try=copy" data-case="copy">AI writing</a><a href="?try=checkout" data-case="checkout">Discounts</a><a href="?try=layout" data-case="layout">Layout</a><a href="?try=shipping" data-case="shipping">Compare</a></nav>
+<header><strong><i></i> Product Lens</strong><span id="mode">Local session</span></header><nav><a href="?try=copy" data-case="copy">Edit an example</a><a href="?try=checkout" data-case="checkout">Test a rule</a><a href="?try=layout" data-case="layout">Drag a layout</a><a href="?try=shipping" data-case="shipping">Compare results</a></nav>
 <p class="label">ONE DECISION</p>
 <h1 id="title">Opening your example…</h1>
 <section id="work" hidden>
@@ -140,9 +147,14 @@ const samples={"layout":{"title":"Notebook navigation width","input":"Notebook s
 const chosen=new URLSearchParams(location.search).get('try')
 const tab=Object.hasOwn(samples,chosen)?chosen:'copy'
 window.demoSpec=samples[tab]
+if(tab==='layout'){
+  window.demoSpec.title='“A little narrower” is hard to measure.'
+  window.demoSpec.input='Drag the divider. Stop when the writing area feels right.'
+  document.querySelector('.label').textContent='DIRECT ADJUSTMENT'
+}
 if(tab==='checkout'){
   window.demoSpec.title='Should coupons stack with discounts?'
-  window.demoSpec.input='Try combining offers. Watch the $120 basket with a $9 coupon.'
+  window.demoSpec.input='Turn on combining. Compare the last two baskets. Which customers benefit?'
   document.querySelector('.label').textContent='CHECKOUT   /   TRY A RULE'
 }
 document.querySelector('[data-case="'+tab+'"]').setAttribute('aria-current','page')
@@ -183,8 +195,8 @@ function firstRun(spec,record) {
   const sample=t(record.selected.result,'已完成：小芮发出了初稿。\n待跟进：小博还在等报价，发布日期未定。')
   const title=t('Know what feels wrong, but can’t explain the fix?','知道哪里不对，却说不清怎么改？')
   heading.textContent=title
-  el('brief').textContent=t('You’re building a weekly update tool. All four drafts bury what needs follow-up. Edit one to show your coding agent what you mean.','你在做一款周报工具。AI 给了四种写法，你还是看不出哪些事需要跟进。直接改一条，给编程助手看。')
-  root.querySelector('h2').textContent=t('Four drafts from DeepSeek','DeepSeek 生成的四种写法')
+  el('brief').textContent=t('Edit a report, drag a sidebar or test a business rule. Show your coding agent the result you want.','改一条周报、拖动侧栏，或切换业务规则看谁受影响。把你想要的结果直接展示给编程助手。')
+  root.querySelector('h2').textContent=t('Which tasks still need follow-up?','看完周报，哪些事还需要跟进？')
   root.querySelector('label').textContent=t('Your version','你的版本')
   el('example').textContent=t('Try Done / Pending','试试「已完成 / 待跟进」')
   el('back').textContent=t('← Keep editing','← 继续编辑')
