@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Lens</title><style>*{box-sizing:border-box}
+body{margin:0;background:#f5f5ee;color:#173737;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:740px;padding:0 24px 30px;margin:auto}
+header,footer,strong{display:flex;align-items:center;justify-content:space-between}
+header{height:74px;border-bottom:1px solid #d6dbd1}
+strong{font-size:19px;letter-spacing:-.7px;gap:10px}
+i{display:block;width:24px;height:24px;border:6px solid #126052;border-radius:50%;box-shadow:5px 0 #c6e856}
+span,p{font-size:14px;color:#546762}
+.label{margin:32px 0 8px;font:bold 12px monospace;letter-spacing:2px;color:#166756}
+h1{font:normal clamp(30px,5vw,44px)/1.1 Georgia,serif;letter-spacing:-1px;margin:0 0 22px}
+article{white-space:pre-wrap;background:#123f3a;color:#fff;padding:22px 26px;border-radius:16px;font-size:19px}
+article p{color:#cddfdb;margin:14px 0 0}
+samp{font:600 22px system-ui;color:#dbfa82}
+h2,label{display:block;margin:22px 0 8px;font-size:16px;font-weight:600}
+#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+button,textarea{font:inherit;color:inherit;border-radius:10px;padding:12px 18px;border:1px solid #c6cec7;background:#fff}
+button{cursor:pointer;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+button:hover,button[aria-pressed=true]{background:#e4f5ce;border-color:#397c51}
+textarea{width:100%;resize:vertical}
+#keep,#next{white-space:pre-wrap;font-size:14px;margin:12px 0 20px}
+#confirm,#copy{background:#126052;color:white}
+button:disabled{opacity:.45;cursor:default}
+#error{color:#95391a}
+:focus-visible{outline:3px solid #568dd9;outline-offset:2px}
+.preview{margin-top:18px;white-space:pre-wrap;background:#fff;border:1px solid #d8ded7;border-radius:12px;overflow:hidden}
+.split{display:flex;min-height:155px}
+.split aside{width:min(var(--rail),45%);background:#e2eae8;position:relative;padding:14px}
+.split div{flex:1;padding:14px}
+.split button{position:absolute;top:32%;right:-10px;padding:8px 3px;touch-action:none;cursor:ew-resize;background:#126052;color:white}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}
+th,td{text-align:right;padding:8px;border-bottom:1px solid #eee;font-size:14px}
+th:first-child,td:first-child{text-align:left}
+.changed td:last-child{background:#e4f5ce;font-weight:bold}
+[aria-busy=true]{opacity:.55}
+input,select{accent-color:#126052;font:inherit;padding:6px;max-width:100%;width:100%}
+input[type=checkbox]{width:24px;height:24px}
+.options{display:grid;gap:8px;margin-bottom:14px}
+.options button{text-align:left;font-weight:400}
+#panel .preview:not(.split):not(:has(table)){padding:14px}
+output{color:#126052}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:18px}
+nav a{color:#16473b;padding:7px 10px;text-decoration:none;border-radius:9px;font-size:14px}
+nav a[aria-current],nav a:hover{background:#d6efab}
+@media(max-width:500px){main{padding:0 14px 24px}nav a{padding:7px 6px;font-size:13px}article{padding:16px}th,td{font-size:13px;padding:6px}.split{font-size:14px}}
+main:has(.checkout){max-width:1090px}
+main:has(.checkout) header{height:64px}
+main:has(.checkout) nav{margin-top:12px}
+main:has(.checkout) .label{margin-top:22px}
+main:has(.checkout) h1{margin-bottom:16px}
+main:has(.checkout) article{padding:16px 22px;font-size:17px}
+main:has(.checkout) samp{display:block;font-size:20px;margin-top:4px}
+.checkout{display:grid;grid-template-columns: 40fr 60fr;gap:12px 16px;margin:18px 0 10px}
+.checkout .controls,.checkout .preview{background:white;border:1px solid #dadfd7;border-radius:16px;min-width:0}
+.checkout .controls{grid-area:1/1;padding:22px 26px}
+.checkout .controls h2{margin:0;font-size:19px}
+.checkout .preview{margin:0;grid-area:1/2;display:flex;align-items:stretch}
+.checkout>p{grid-column:1/-1;margin:0;font-size:13px}
+.checkout table{height:100%}
+.checkout th,.checkout td{font-size:16px;padding:12px 16px}
+.checkout th{font-size:14px;color:#506660;background:#edf1eb}
+.checkout td:last-child{font-weight:700}
+.checkout tr:last-child td{border:0}
+.checkout small{display:inline-block;margin-left:10px;background:#f0f3e9;padding:2px 7px;border-radius:5px;color:#41604e;font-size:13px}
+.checkout output{float:right}
+.checkout input[type=range]{padding:0;margin:14px 0 0;cursor:pointer}
+.switch{display:flex;align-items:center;gap:12px;cursor:pointer}
+.switch input[type=checkbox]{appearance:none;background:#647874;border-radius:30px;width:46px;height:27px;flex:none;margin:0;cursor:pointer;padding:4px}
+.switch input:checked{background:#126052}
+.switch input:before{content:'';display:block;width:19px;height:19px;background:white;border-radius:50%}
+.switch input:checked:before{transform:translateX(19px)}
+.checkout td:first-child{font-weight:500}
+.checkout .changed td:last-child{color:#11472a;background:#d8f698}
+@media(max-width:840px){
+.checkout{display:flex;flex-direction:column}
+.checkout .controls{order:-1;padding:14px}
+.checkout label{margin-top:12px;font-size:14px}
+.checkout small{margin:0;display:block;width:fit-content;font-size:11px}
+.checkout th,.checkout td{font-size:13px;padding:7px}
+main:has(.checkout) h1{font-size:28px}
+main:has(.checkout) article,main:has(.checkout) samp{font-size:15px}
+main:has(.checkout) .label{margin-top:15px}
+}
+body{font-family:"Microsoft YaHei",system-ui,sans-serif}h1{font-family:inherit;font-weight:650;font-size:clamp(25px,4vw,40px)}.intro{max-width:1100px}
+.intro h1{margin:32px 0 8px;font-size:clamp(30px,4vw,46px)}
+.intro #brief{font-size:18px;max-width:850px;margin:0 0 22px}
+#stage:not([hidden]){display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.intro h2,.intro label{margin:0 0 14px;font-size:19px}
+#versions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#versions button{font-size:15px;text-align:left;font-weight:450;padding:15px;line-height:1.5}
+#draft{background:#123f3a;color:white;padding:22px;border-radius:18px;align-self:start}
+#draft textarea{color:#153b35;font-size:17px;padding:14px}
+#draft p{color:#ddede6;margin-bottom:0}
+.intro .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.intro button{font-size:14px;padding:11px 13px}
+.intro #confirm{color:#143f37;background:#d9fa8b;border-color:#d9fa8b}
+#example,.recover{background:transparent;color:white}
+.intro footer{border-top:1px solid #cedbd4;margin-top:26px;padding:17px 0;gap:12px;flex-wrap:wrap}
+.intro a{color:#146255;font-weight:600;font-size:14px}
+.intro a.locale{margin-left:auto}
+#review{max-width:800px;margin-top:20px}
+#review p{font-size:16px}
+#proof{margin:18px 0;border:1px solid #cbdacb;border-radius:16px;padding:20px 22px;background:white}
+#proof article{background:#e4f5ce;color:#163c35}
+#proof p:last-child{margin-bottom:0}
+@media(max-width:850px){
+#stage:not([hidden]){display:flex;flex-direction:column}
+#draft{order:-1;width:100%;padding:16px}
+#versions button{font-size:14px;padding:10px}
+.intro h1{margin-top:18px}
+.intro #brief{font-size:15px;margin-bottom:14px}
+.intro nav a{font-size:13px}
+.intro button{padding:9px}
+#draft textarea{font-size:16px}
+.intro header{height:58px}
+.intro #mode{font-size:12px}
+}
+</style></head>
+<body><main>
+<header><strong><i></i> Product Lens</strong><span id="mode">本地会话</span></header><nav><a href="?try=copy" data-case="copy">AI 写作</a><a href="?try=checkout" data-case="checkout">折扣规则</a><a href="?try=layout" data-case="layout">页面布局</a><a href="?try=shipping" data-case="shipping">结果对比</a></nav>
+<p class="label">试一试</p>
+<h1 id="title">正在打开示例…</h1>
+<section id="work" hidden>
+<article><div id="input"></div><p>当前结果</p><samp id="current"></samp></article>
+<div id="panel" hidden></div>
+<div id="simple"><h2>选择一个结果，或写下自己的答案</h2>
+<div id="choices"></div>
+<label for="edit">你希望怎样处理？</label>
+<textarea id="edit" rows="3" maxlength="800" placeholder="修改建议或输入不同结果"></textarea>
+<div id="keep"></div></div>
+<footer><button id="cancel">跳过</button><button id="confirm" disabled>确认结果 →</button></footer>
+<p>Suggestions come from the agent. This page changes no code.</p>
+</section>
+<section id="done" hidden><article id="summary"></article>
+<p id="next"></p><button id="copy">复制后续指令</button> <button id="reset" hidden>重新体验</button></section>
+<p id="error" role="alert"></p>
+</main><script>
+const samples={"layout":{"title":"笔记侧栏应该多宽？","input":"拖动侧栏边缘或滑块，试试你喜欢的宽度。","preview":"layout","controls":[{"key":"width","label":"侧栏宽度（像素），最多占可用宽度的 45%。","type":"range","value":260,"min":100,"max":500}]},"checkout":{"title":"Adjust the basket discount","input":"Try it","preview":"checkout","controls":[{"key":"minimum","label":"满几件开始打折","type":"range","value":6,"min":1,"max":100},{"key":"percent","label":"优惠比例（%）","type":"range","value":10,"min":0,"max":100},{"key":"stack","label":"允许折扣和优惠券叠加","type":"toggle","value":false}],"orders":[{"qty":1,"price":500,"coupon":0},{"qty":3,"price":800,"coupon":300},{"qty":6,"price":500,"coupon":0},{"qty":6,"price":500,"coupon":500},{"qty":10,"price":1200,"coupon":900}]},"copy":{"title":"团队进展怎么写更好读？","input":"原始记录：小芮已发送初稿，小博在等报价，发布日期还没定。","preview":"copy","controls":[{"key":"result","label":"选择喜欢的版本，也可以直接改写","type":"cards","value":"段落版：小芮已发出初稿，小博还在等报价，发布日期待定。","choices":["段落版：小芮已发出初稿，小博还在等报价，发布日期待定。","列表版\n- 小芮发出了初稿。\n- 小博还在等报价。\n- 发布日期未确定。","摘要版\n小芮：初稿已发\n小博：等待报价\n发布日期：待定","一行版：初稿已发（小芮）· 等报价（小博）· 发布日期待定"]}]},"shipping":{"title":"用券后还应该包邮吗？","keep":[{"input":"未用券的 $60 订单","expected":"免运费"}],"input":"满 $50 包邮。一笔 $55 的订单用了 $10 优惠券，折后商品金额为 $45。","current":"收取 $5 运费","options":["免运费","收取 $5 运费"]}}
+const chosen=new URLSearchParams(location.search).get('try')
+const tab=Object.hasOwn(samples,chosen)?chosen:'copy'
+window.demoSpec=samples[tab]
+if(tab==='checkout'){
+  window.demoSpec.title='商品打折后，还能再用优惠券吗？'
+  window.demoSpec.input='打开优惠叠加开关，看看最后一笔 $120 的订单用券后要付多少。'
+  document.querySelector('.label').textContent='结算预览   /   调整规则'
+}
+document.querySelector('[data-case="'+tab+'"]').setAttribute('aria-current','page')
+function checkout({minimum,percent,stack}, {qty,price,coupon}) {
+  const subtotal = qty * price
+  const discount = qty >= minimum ? Math.round(subtotal * percent / 100) : 0
+  const savings = stack ? discount + coupon : Math.max(discount,coupon)
+  return Math.max(0,subtotal - savings)
+}
+window.previewDemo=(s,value)=>{
+  const start=Object.fromEntries(s.controls.map(c=>[c.key,c.value]))
+  return {rows:s.orders.map(o=>({...o,before:checkout(start,o),after:checkout(value,o)}))}
+}
+
+// Only used by the bundled demo. All user input stays in the page.
+function firstRun(spec,record) {
+  const zh=document.documentElement.lang==='zh-CN'
+  const t=(en,cn)=>zh?cn:en
+  const el=id=>document.getElementById(id)
+  const main=document.querySelector('main')
+  main.classList.add('intro')
+  el('mode').textContent=t('Interactive demo · Local only','交互演示 · 仅在本地运行')
+  const base='https://github.com/logisticPM/product-lens'
+  const nav=main.querySelector('nav')
+  if(location.protocol==='https:'){
+    const lang=document.createElement('a')
+    lang.href=zh?'./index.html':'./zh.html'
+    lang.textContent=zh?'English':'简体中文'
+    lang.className='locale'
+    nav.append(lang)
+  }
+  const root=document.createElement('section')
+  main.replaceChildren(main.querySelector('header'),nav,root)
+  root.innerHTML='<h1></h1><p id="brief"></p><div id="stage"><section id="variants"><h2></h2><div id="versions"></div></section><section id="draft"><label for="result"></label><textarea id="result" rows="5" maxlength="800"></textarea><div class="actions"><button id="example"></button><button id="confirm"></button></div><p id="hint"></p></section></div><section id="review" hidden><article id="summary"></article><div class="actions"><button id="back"></button><button id="copy"></button></div><p id="next" role="status"></p><textarea id="manual" hidden readonly rows="7"></textarea><div id="proof" hidden></div></section><footer><a id="source"></a><a id="guide"></a></footer>'
+  const heading=root.querySelector('h1')
+  const editor=el('result')
+  const buttons=el('versions')
+  const sample=t(record.selected.result,'已完成：小芮发出了初稿。\n待跟进：小博还在等报价，发布日期未定。')
+  const title=t('Know what feels wrong, but can’t explain the fix?','知道哪里不对，却说不清怎么改？')
+  heading.textContent=title
+  el('brief').textContent=t('You’re building a weekly update tool. All four drafts bury what needs follow-up. Edit one to show your coding agent what you mean.','你在做一款周报工具。AI 给了四种写法，你还是看不出哪些事需要跟进。直接改一条，给编程助手看。')
+  root.querySelector('h2').textContent=t('Four drafts from DeepSeek','DeepSeek 生成的四种写法')
+  root.querySelector('label').textContent=t('Your version','你的版本')
+  el('example').textContent=t('Try Done / Pending','试试「已完成 / 待跟进」')
+  el('back').textContent=t('← Keep editing','← 继续编辑')
+  el('copy').textContent=t('Copy for my agent','复制给编程助手')
+  el('manual').setAttribute('aria-label',t('Copy this handoff','复制这段指令'))
+  el('source').href=base+'/blob/main/evidence/copy.json'
+  el('source').textContent=t('Inspect the test record ↗','查看测试记录 ↗')
+  el('guide').href=base+(zh?'/blob/main/README.zh-CN.md':'#launch-with-deepseek-harness')
+  el('guide').textContent=t('Get the DSH plugin ↗','安装 DSH 插件 ↗')
+  function refresh(){
+    const exact=editor.value===sample
+    el('confirm').disabled=!editor.value.trim()
+    el('confirm').textContent=exact?t('Replay next report →','回看下一份周报 →'):t('Review my edit →','查看我的修改 →')
+    el('hint').textContent=exact?t('This edit matches a recorded test. See how the app handled new notes.','这条修改与实测样例相同，可以回看软件处理新记录的结果。'):t('Try the example to replay a real test, or edit freely. No model runs here.','用示例回看真实测试，或自由改写。此页不调用模型。')
+    for(const b of buttons.children)b.setAttribute('aria-pressed',String(b.textContent===editor.value))
+  }
+  let draft=''
+  let own=''
+  function fill(v){
+    draft=v
+    editor.value=v
+    refresh()
+  }
+  for(const choice of spec.controls[0].choices){
+    const b=document.createElement('button')
+    b.textContent=choice
+    b.onclick=()=>fill(choice)
+    buttons.append(b)
+  }
+  editor.oninput=()=>{own=editor.value;refresh()}
+  el('example').onclick=()=>fill(sample)
+  const recover=document.createElement('button')
+  recover.textContent=t('Restore my draft','恢复我的草稿')
+  recover.className='recover'
+  recover.hidden=true
+  recover.onclick=()=>{fill(own);recover.hidden=true}
+  el('hint').after(recover)
+  editor.addEventListener('input',()=>{recover.hidden=true})
+  root.addEventListener('click',e=>{
+    if(e.target===el('example')||buttons.contains(e.target))recover.hidden=!own||own===draft
+  })
+  fill(spec.controls[0].value)
+  el('confirm').onclick=()=>{
+    const value=editor.value
+    const exact=value===sample
+    el('stage').hidden=true
+    el('review').hidden=false
+    el('brief').hidden=true
+    heading.textContent=exact?t('New notes. Would the rule hold?','换一批记录，软件还会这样写吗？'):t('Ready to show your agent?','把你的例子交给编程助手')
+    el('summary').textContent=value
+    el('manual').hidden=true
+    el('next').textContent=t('Paste into your coding chat to apply and test. The demo has not changed any files.','粘贴到编程对话中，让助手修改并测试。本页没有改动文件。')
+    el('manual').value=t('I am building a team recap tool. Use this input and my edited output as data. Infer a reusable instruction, preserve unrelated behavior, flag assumptions and verify on new notes. Do not hardcode the names.','我在做团队周报工具。请把以下输入和改写当作示例数据，提炼可复用的生成指令，保留其他行为，说明未经确认的假设，并用全新记录验证。不要写死姓名。')+'\n'+JSON.stringify({input:spec.input,desired:value},null,2)
+    const proof=el('proof')
+    proof.hidden=!exact
+    proof.replaceChildren()
+    if(exact){
+      const add=(name,text)=>{const n=document.createElement(name);n.textContent=text;proof.append(n)}
+      add('h2',t('Recorded DeepSeek run · example app','DeepSeek 实测回放 · 中文译文'))
+      add('p',t('In this earlier test the agent was asked to keep the headings and wrote a reusable instruction into the app.','在这次测试中，脚本要求保留栏目名称，编程助手将生成规则写入了示例应用。'))
+      add('p',t('New notes → Mira shipped the guide. Jules is waiting for legal review.','新记录 → 米拉发布了指南。朱尔斯还在等法务审核。'))
+      add('article',t(record.outputs[1],'已完成：米拉发布了指南。\n待跟进：朱尔斯还在等法务审核。'))
+      add('p',t('One decision remains. The agent chose to omit empty sections. Would you want “Nothing pending” instead?','还有个细节。助手自行决定隐藏空栏目。你希望它明确写出「暂无待跟进事项」吗？'))
+      el('summary').after(proof)
+    }
+    scrollTo(0,0)
+  }
+  el('back').onclick=()=>{
+    heading.textContent=title
+    el('review').hidden=true
+    el('stage').hidden=false
+    el('brief').hidden=false
+    editor.focus()
+  }
+  el('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(el('manual').value);el('next').textContent=t('Copied. Paste into your coding chat.','已复制，粘贴到编程对话即可。')}
+    catch{el('manual').hidden=false;el('manual').select();el('next').textContent=t('Copy the selected text manually.','请手动复制选中的文字。')}
+  }
+}
+
+if(tab==="copy"){firstRun(window.demoSpec,{"selected":{"result":"Done: Rae sent the draft.\nPending: Bo is waiting for a quote. No launch date agreed."},"outputs":["Done: Rae sent the draft.\nPending: Bo is waiting for a quote. No launch date was agreed.","Done: Mira shipped the guide.\nPending: Jules is waiting for legal review.","Done: Nia finished QA.\nPending: Theo still needs to sign off."]})}else{
+function mountPanel(s,request) {
+  const el=(tag,parent,content='')=>{
+    const node=document.createElement(tag)
+    node.textContent=content
+    parent.append(node)
+    return node
+  }
+  const state={}
+  const box=$('panel')
+  box.className=s.preview
+  box.hidden=false
+  text('mode',demo?'离线体验':s.preview==='copy'?'Editable sample':'Example simulator')
+  text('input',s.input)
+  $('current').parentElement.querySelector('p').hidden=true
+  $('simple').hidden=true
+  const result=el('div',box)
+  result.className='preview'
+  const group=el('div',box)
+  group.className='controls'
+  if(s.preview==='checkout'){
+    el('h2',group,'折扣规则')
+    result.setAttribute('aria-live','polite')
+  }
+  if(s.preview==='checkout')el('p',box,'达到件数门槛后，整单享受优惠。优惠金额四舍五入到美分，实付最低为零。示例不含运费与税费。')
+  const signals=[]
+  let version=0
+  function render(){
+    const ticket=++version
+    $('confirm').disabled=true
+    $('error').textContent=''
+    for(const f of signals) f()
+    if(![...group.querySelectorAll('input,textarea')].every(c=>c.validity.valid)) return
+    if(s.preview==='layout'){
+      result.style.setProperty('--rail',state.width+'px')
+      const measured=result.querySelector('aside').getBoundingClientRect().width
+      text('current',state.width+' 像素 · 实际显示 '+Math.round(measured)+' 像素 · 上限 45%')
+    }
+    if(s.preview==='copy') {
+      result.textContent=state.result
+      text('current','内容预览 · 可在下方改写')
+      if(!state.result.trim()) return
+    }
+    if(s.preview!=='checkout') { $('confirm').disabled=false; return }
+    text('current','正在计算…')
+    result.setAttribute('aria-busy','true')
+    request({...state}).then(({rows})=>{
+      if(ticket!==version) return
+      result.replaceChildren()
+      const table=el('table',result)
+      const head=el('tr',table)
+      for(const label of ['示例订单','调整前','调整后']) el('th',head,label)
+      const money=n=>'$'+(n/100).toFixed(2)
+      for(const r of rows){
+        const tr=el('tr',table)
+        const order=el('td',tr,r.qty+' × '+money(r.price))
+        if(r.coupon)el('small',order,money(r.coupon)+' 优惠券')
+        el('td',tr,money(r.before))
+        el('td',tr,money(r.after))
+        if(r.before!==r.after) tr.className='changed'
+      }
+      text('current',state.percent+'% 优惠 · 满 '+state.minimum+' 件 · '+(state.stack?'可叠加用券':'仅取较大优惠'))
+      result.removeAttribute('aria-busy')
+      $('confirm').disabled=false
+    }).catch(()=>{if(ticket===version) text('error','无法预览，请刷新页面。')})
+  }
+  if(s.preview==='layout'){
+    result.classList.add('split')
+    const sidebar=el('aside',result,'笔记本\n\n草稿\n\n归档')
+    el('div',result,'随手记\n\n给写作留一点空间。')
+    const grip=el('button',sidebar,'⋮')
+    grip.type='button'
+    grip.setAttribute('aria-label','拖动侧栏或使用方向键')
+    const c=s.controls[0]
+    const move=n=>{
+      const input=$('width')
+      input.value=Math.max(c.min,Math.min(c.max,Math.round(n)))
+      input.oninput()
+    }
+    grip.onpointerdown=e=>grip.setPointerCapture(e.pointerId)
+    grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))move(e.clientX-result.getBoundingClientRect().left)}
+    grip.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)) move(state.width+(e.key==='ArrowRight'?1:-1))}
+  }
+  for(const c of s.controls) {
+    state[c.key]=c.value
+    const label=el('label',group,c.label)
+    label.htmlFor=c.key
+    const tag=c.type==='select'?'select':'input'
+    if(c.key==='result'){
+      const options=el(c.type==='cards'?'div':'select',group)
+      options.className='options'
+      const edit=el('textarea',group)
+      edit.id=c.key
+      edit.rows=4
+      edit.maxLength=800
+      edit.value=c.value
+      edit.oninput=()=>{state.result=edit.value;render()}
+      for(const v of c.choices){
+        const item=el(c.type==='cards'?'button':'option',options,v)
+        item.value=v
+        if(c.type==='cards'){
+          item.onclick=()=>{edit.value=v;edit.oninput()}
+          signals.push(()=>item.setAttribute('aria-pressed',String(state.result===v)))
+        }
+      }
+      if(c.type==='select') {
+        options.setAttribute('aria-label','候选结果')
+        options.onchange=()=>{edit.value=options.value;edit.oninput()}
+        signals.push(()=>options.value=state.result)
+      }
+      continue
+    }
+    const input=el(tag,group)
+    input.id=c.key
+    if(c.key==='stack') {
+      if(tag!=='select') {
+        label.className='switch'
+        label.prepend(input)
+      }
+      if(tag==='select'){
+        for(const x of [true,false]) el('option',input,x?'Allow':'Best only').value=String(x)
+        input.value=String(c.value)
+      } else { input.type='checkbox'; input.checked=c.value }
+      input.oninput=()=>{state.stack=tag==='select'?input.value==='true':input.checked;render()}
+    } else {
+      Object.assign(input,{type:c.type,min:c.min,max:c.max,step:1,required:true,value:c.value})
+      const out=el('output',label)
+      signals.push(()=>out.textContent='  ·  '+state[c.key])
+      input.oninput=()=>{state[c.key]=input.valueAsNumber;render()}
+    }
+  }
+  render()
+  return state
+}
+
+const $ = id => document.getElementById(id)
+const demo = window.demoSpec
+let selection
+const token = location.hash.slice(1)
+const text = (id,s) => { $(id).textContent = s }
+if (demo) {
+  text('mode','离线体验')
+  text('confirm','查看我的选择 →')
+  text('cancel','跳过')
+  $('work').querySelector('footer + p').textContent='放心试，这个演示不会改动你的代码。'
+}
+async function update(action) {
+  try {
+    const value = selection ?? $('edit').value
+    const r = demo ? {spec:demo,expected:value,status:({view:'pending',confirm:'confirmed',cancel:'cancelled'})[action]}
+      : await fetch('/lens',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,value,token})}).then(r => r.json())
+    const s = r.spec
+    text('title',s.title)
+    $('work').hidden = r.status !== 'pending'
+    $('done').hidden = !$('work').hidden
+    if (r.status === 'pending') {
+      if(s.preview){
+        selection=mountPanel(s,async value=>{
+          if(demo) return window.previewDemo(s,value)
+          const response=await fetch('/lens',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,action:'preview',value})})
+          return (await response.json()).live
+        })
+        return
+      }
+      text('input',s.input)
+      text('current',s.current)
+      for (const candidate of s.options) {
+        const b = document.createElement('button')
+        b.textContent = candidate
+        b.onclick = () => {
+          $('edit').value = candidate
+          $('edit').oninput()
+          $('edit').focus()
+        }
+        $('choices').append(b)
+      }
+      text('keep',s.keep.map(k => '保持不变   ·   '+k.input+' → '+k.expected).join('\n'))
+      return
+    }
+    const confirmed = r.status === 'confirmed'
+    const result = !confirmed ? '跳过ped. No change requested.' : s.preview ?
+      [s.preview==='checkout'?'你选定的折扣规则':s.input,...Object.entries(r.expected.selected??r.expected).map(([key,v])=>s.controls.find(c=>c.key===key).label+' → '+(key==='stack'?(v?'是':'否'):key==='percent'?v+'%':v))].join('\n') :
+      [s.input+' → '+r.expected,...s.keep.map(k=>'Keep: '+k.input+' → '+k.expected)].join('\n')
+    text('summary',result)
+    const follow = demo ? '请实现以下选择，测试边界情况，并保留其他行为。\n'+result+(s.preview==='checkout'?'\n达到件数门槛时整单打折，优惠金额四舍五入到美分。不允许叠加时取较大优惠，实付最低为零。':'') : 'Continue with product_lens id '+r.id+'. Collect the outcome, implement it and verify the change.'
+    if(demo && confirmed)text('copy','复制给编程助手')
+    text('next',demo ? (confirmed?'复制后粘贴到编程对话里，让 AI 按你的选择修改并验证。':'没有修改任何内容。') : 'Paste this into the same Harness chat to continue.\n'+follow)
+    $('copy').hidden = !confirmed
+    $('copy').onclick = async () => {
+      try { await navigator.clipboard.writeText(follow); text('copy','已复制') }
+      catch { text('next',follow) }
+    }
+    $('reset').hidden = !demo
+    $('reset').onclick = () => location.reload()
+  } catch { text('error','无法打开，请刷新后重试。') }
+}
+$('edit').oninput = () => {
+  $('confirm').disabled = !$('edit').value.trim()
+  for (const b of $('choices').children) b.setAttribute('aria-pressed',String(b.textContent === $('edit').value))
+}
+$('confirm').onclick = () => update('confirm')
+$('cancel').onclick = () => update('cancel')
+update('view')
+
+}</script></body></html>
