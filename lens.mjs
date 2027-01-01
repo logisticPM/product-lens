@@ -99,13 +99,34 @@ export async function serve(ttl = 1800000) {
       records.set(token,r)
       return {status:'pending',id,url:origin+'/#'+token}
     },
+    revise(owner,id,changes) {
+      const parent = lookup(id)
+      check(parent.id===id && parent.owner===owner && parent.status==='confirmed')
+      check(['layout','checkout'].includes(parent.spec.preview))
+      check(changes && typeof changes==='object' && !Array.isArray(changes))
+      const selected = parent.expected.selected
+      const keys = Object.keys(changes)
+      check(keys.length && keys.every(k=>Object.hasOwn(selected,k)))
+      const prior = parent.child && records.get(parent.child)
+      if (prior?.status==='confirmed') throw Error('Stale revision. Use the latest confirmed panel.')
+      if (prior?.status==='pending' && prior.expires>Date.now())
+        throw Error('A revision is pending. Confirm or cancel it before retrying.')
+      const next = structuredClone(parent.spec)
+      const values = {...selected,...changes}
+      observe(next,values)
+      for (const control of next.controls) control.value = values[control.key]
+      // Synchronous validation and publication prevent competing drafts.
+      const result = this.open(owner,next)
+      parent.child = result.id
+      return {...result,receipt:{from:id,changed:keys.filter(k=>values[k]!==selected[k]),controls:values}}
+    },
     read(owner,id,actual) {
       const r = lookup(id)
       check(owner === r.owner && id === r.id)
       if (r.status !== 'confirmed') return {status:r.status}
       if (r.spec.preview) {
         check(actual===undefined)
-        return {status:r.status,input:r.spec.input,...r.expected,scope:'Apply selected settings only. For copy infer a reusable instruction from the edited example. Independently verify in the project.'}
+        return {status:r.status,input:r.spec.input,...structuredClone(r.expected),scope:'Apply selected settings only. For copy infer a reusable instruction from the edited example. Independently verify in the project.'}
       }
       const examples = [{input:r.spec.input,expected:r.expected},...r.spec.keep]
       if (actual === undefined) return {status:r.status,scope:'Examples only. Do not assume a global rule.',examples}

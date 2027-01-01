@@ -12,17 +12,23 @@ export function apply(ctx) {
       spec:{type:'string',description:'JSON text e.g. {"title":"Shipping after a coupon","keep":[{"input":"$20 order","expected":"$5"}],"scenes":[{"input":"$51 order minus $3 coupon","current":"$5","options":["Free","$5"]}]}. Supply 1-8 scenes, each with 2-4 distinct concrete output strings (1-800 characters). Use measured current results. No markup.'+panelGuide},
       id:{type:'string',description:'Same-session Lens ID. Omit spec when collecting.'},
       fixes:{type:'string',description:'For needs_input only. Send id and JSON text mapping listed paths to verified values. Money requires explicit units, e.g. cents 250. Never guess.'},
+      changes:{type:'string',description:'Revise a confirmed layout or checkout with its id and JSON text of changed keys only. Use width, minimum, percent or stack. Unchanged settings and orders carry over. Share the new URL and wait for confirmation.'},
       actual:{type:'string',description:'Optional JSON array of observed output strings in confirmed examples order, with id.'}
     }},
     output:{schema:{type:'object',properties:{status:{type:'string'}},required:['status'],additionalProperties:true},
       render:(_,v)=>[{type:'text',text:JSON.stringify(v)}]},
     async execute(args,exec) {
-      const {spec,id,actual,fixes} = args
-      if (Object.keys(args).some(k=>!['spec','id','actual','fixes'].includes(k))) throw Error('Unknown Lens argument')
+      const {spec,id,actual,fixes,changes} = args
+      if (Object.keys(args).some(k=>!['spec','id','actual','fixes','changes'].includes(k))) throw Error('Unknown Lens argument')
       const owner = exec.agent?.session?.id ?? exec.agent?.id
       if (!owner || (spec !== undefined) === (id !== undefined) || (spec !== undefined && (typeof spec!=='string' || !spec)) || (id !== undefined && (typeof id!=='string' || !id)) || (spec && actual !== undefined) || spec?.length > 65536)
         throw Error('Provide either spec or id in a local session')
       const s = await (ready ??= serve())
+      if (changes !== undefined) {
+        if (!id || actual !== undefined || fixes !== undefined || typeof changes !== 'string' || changes.length > 1024)
+          throw Error('Provide id and changes alone')
+        return s.revise(owner,id,JSON.parse(changes))
+      }
       if (fixes !== undefined) {
         if (!id || actual !== undefined || typeof fixes !== 'string' || fixes.length > 4096) throw Error('Provide id and fixes alone')
         return s.repair(owner,id,JSON.parse(fixes))
