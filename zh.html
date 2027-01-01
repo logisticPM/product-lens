@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Product Lens</title><style>*{box-sizing:border-box}
+<title>Product Lens · DeepSeek Harness 需求澄清插件在线演示</title>
+<meta name="description" content="Product Lens 是一款开源的 DeepSeek Harness（DSH）插件，帮你在 AI 写代码前澄清需求。你可以拖动侧栏、试算优惠券叠加规则，或改写一份周报，再把选定的结果交给编程助手。">
+<link rel="alternate" hreflang="en" href="https://logisticpm.github.io/product-lens/">
+<link rel="alternate" hreflang="zh-CN" href="https://logisticpm.github.io/product-lens/zh.html">
+<style>*{box-sizing:border-box}
 body{margin:0;background:#f5f5ee;color:#173737;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
 main{max-width:740px;padding:0 24px 30px;margin:auto}
 header,footer,strong{display:flex;align-items:center;justify-content:space-between}
@@ -142,7 +146,10 @@ body{font-family:"Microsoft YaHei",system-ui,sans-serif}h1{font-family:inherit;f
 <section id="done" hidden><article id="summary"></article>
 <p id="next"></p><button id="copy">复制后续指令</button> <button id="reset" hidden>重新体验</button></section>
 <p id="error" role="alert"></p>
-</main><script>
+</main>
+<aside style="max-width:740px;margin:auto;padding:0 24px 32px"><p>Product Lens 是一款开源的 DeepSeek Harness（DSH）插件，帮你在 AI 写代码前澄清需求。你可以拖动侧栏、试算优惠券叠加规则，或改写一份周报，再把选定的结果交给编程助手。</p>
+<a href="https://github.com/logisticPM/product-lens/blob/main/README.zh-CN.md">GitHub 源码与安装说明</a> · <a href="./">English</a></aside>
+<script>
 const samples={"layout":{"title":"笔记侧栏应该多宽？","input":"拖动侧栏边缘或滑块，试试你喜欢的宽度。","preview":"layout","controls":[{"key":"width","label":"侧栏宽度（像素），最多占可用宽度的 45%。","type":"range","value":260,"min":100,"max":500}]},"checkout":{"title":"Adjust the basket discount","input":"Try it","preview":"checkout","controls":[{"key":"minimum","label":"满几件开始打折","type":"range","value":6,"min":1,"max":100},{"key":"percent","label":"优惠比例（%）","type":"range","value":10,"min":0,"max":100},{"key":"stack","label":"允许折扣和优惠券叠加","type":"toggle","value":false}],"orders":[{"qty":1,"price":500,"coupon":0},{"qty":3,"price":800,"coupon":300},{"qty":6,"price":500,"coupon":0},{"qty":6,"price":500,"coupon":500},{"qty":10,"price":1200,"coupon":900}]},"copy":{"title":"团队进展怎么写更好读？","input":"原始记录：小芮已发送初稿，小博在等报价，发布日期还没定。","preview":"copy","controls":[{"key":"result","label":"选择喜欢的版本，也可以直接改写","type":"cards","value":"段落版：小芮已发出初稿，小博还在等报价，发布日期待定。","choices":["段落版：小芮已发出初稿，小博还在等报价，发布日期待定。","列表版\n- 小芮发出了初稿。\n- 小博还在等报价。\n- 发布日期未确定。","摘要版\n小芮：初稿已发\n小博：等待报价\n发布日期：待定","一行版：初稿已发（小芮）· 等报价（小博）· 发布日期待定"]}]},"shipping":{"title":"用券后还应该包邮吗？","keep":[{"input":"未用券的 $60 订单","expected":"免运费"}],"input":"满 $50 包邮。一笔 $55 的订单用了 $10 优惠券，折后商品金额为 $45。","current":"收取 $5 运费","options":["免运费","收取 $5 运费"]}}
 const chosen=new URLSearchParams(location.search).get('try')
 const tab=Object.hasOwn(samples,chosen)?chosen:'copy'
