@@ -1,3 +1,10 @@
+# Product Lens v1.0.4 · Keep confirmed choices
+
+- Revise a confirmed layout or checkout without rebuilding the rest.
+- Correct missing fields in stages with explicit money units.
+- Reject competing drafts, stale revisions and cross-session access.
+- Update bilingual onboarding and publish research limitations.
+
 # Product Lens v1.0.3 · Show your coding agent what you mean
 
 [Try it now](https://logisticpm.github.io/product-lens/) · [中文体验](https://logisticpm.github.io/product-lens/zh.html) · [30-second video](https://logisticpm.github.io/product-lens/Product-Lens-30s.mp4) · [中文视频](https://logisticpm.github.io/product-lens/Product-Lens-30s-zh.mp4)

@@ -1,7 +1,7 @@
 {
   "name": "dsh-product-lens",
-  "version": "1.0.3",
-  "description": "Edit the outcome you want and hand examples back to your coding agent.",
+  "version": "1.0.4",
+  "description": "An adaptive interaction layer between natural language and code for DeepSeek Harness.",
   "license": "MIT",
   "type": "module",
   "main": "./index.mjs",

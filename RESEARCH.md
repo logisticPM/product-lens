@@ -26,3 +26,33 @@ We used three isolated settings copies and the deepseek-flash route. The model r
 - Recaps used a custom Done / Pending edit. A model-written reusable instruction was tested on the original plus two new notes. Checks cover headings, names and sample leakage. Factual accuracy requires more evaluation.
 
 The evidence files show successful runs after debugging. Early trials failed because of ambiguous spec instructions, non-JSON undefined fields and a browser test inheriting the preview page CSP. The final layout run was separate. No success rate is inferred. Recorded examples do not guarantee future outcomes.
+
+## v104
+
+### Can we reduce the effort of explaining a change?
+
+Product Lens is evolving into an adaptive interaction layer between natural language and code. We want people to decide what the software should do, even when they cannot yet describe the change precisely.
+
+In a simulated coding study we compared three ways to finish two visual tasks. One task changed a desktop layout. The other changed a theme and card styling. Each arm ran three times per task with the DeepSeek Harness agent loop and deepseek-flash. We checked the saved styles in Chrome at additional viewport widths. A separate, task-specific prototype connected live controls to the confirmation service. This adapter is outside the released plugin.
+
+The initial 18 runs had two problems. The agent sometimes edited before clarifying, and the scoring required an intermediate theme even if the first draft already matched the final goal. In the follow-up we hid editing tools during the clarification turn and scored only the final state.
+
+| Follow-up, six runs per arm | Passed | Extra text replies | Draft corrections including manual edits | Total automated seconds |
+|---|---:|---:|---:|---:|
+| Ordinary chat | 6 | 4 | 4 | 24.47 |
+| Clarify first | 6 | 6 | 0 | 16.12 |
+| Direct adjustment | 6 | 0 | 5 | 14.78 |
+
+Direct adjustment traded typing for 27 control changes and five confirmations. It saved only 1.34 seconds across six runs compared with asking first. The simulated user knew the target. Timing includes model requests, automatic interaction, writeback and render checks. It excludes integration work and human reading, decision and input time. The two tasks and repeated runs do not establish a human productivity gain. A separate routing study saw no automatic activation in 24 eligible plugin runs on constrained configuration tasks. Explicitly ask for a preview if the agent skips it.
+
+### 交互能减少反复解释吗？
+
+我们用桌面布局与主题两类任务，对比普通对话、先澄清和直接调整。每组每题运行三次。首轮有模型未先澄清就修改的情况，评分也曾要求已符合最终目标的方案退回中间步骤。补测先隐藏写入工具来保证澄清，并只按最终状态评分。
+
+补测三组都通过了六次验收。直接操作省去了追加文字，但需要 27 次控件调整和 5 次确认。相对主动澄清，六次累计只快 1.34 秒。代测预先知道目标，未计算真人阅读、思考和操作时间。真实页面控件来自实验专用适配器，未随插件发布。另一轮受限配置任务中，安装插件的 24 次代测均未主动打开预览。若模型跳过这一步，可以明确要求调用 product_lens。
+
+### Reproduce the release checks / 复核发布版本
+
+Run `npm test` from the source ZIP. The tests cover independent previews, session isolation, partial repairs, concurrent edits, cancellation and confirmed settings. The opt-in live test in [CONTRIBUTING.md](CONTRIBUTING.md) uses synthetic data and a paid model. These checks validate the release contract. They do not reproduce the research prototype or measure user satisfaction.
+
+在源码包中运行 `npm test`。真实模型测试使用虚构数据并产生 API 费用，详见[贡献指南](CONTRIBUTING.md)。测试验证插件行为，不能代替真人体验研究。

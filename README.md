@@ -1,10 +1,24 @@
 # Product Lens for DeepSeek Harness
 
-Product Lens is an open-source DeepSeek Harness (DSH) plugin for clarifying requirements before an AI coding agent edits code. Drag a sidebar, test coupon stacking or rewrite a weekly report, then give the agent your chosen example.
+**Product Lens is evolving into an adaptive interaction layer between natural language and code.** This open-source DeepSeek Harness plugin lets a coding agent offer a more useful way to answer when words fall short. Try a business rule, drag a sidebar or rewrite an AI draft. When your request is already clear, the agent can go straight to code.
 
 **[Try it now](https://logisticpm.github.io/product-lens/)** · [Watch 30 seconds](https://logisticpm.github.io/product-lens/Product-Lens-30s.mp4) · [简体中文](README.zh-CN.md)
 
 No setup or API key for the demo. Prefer a file? [Download the standalone HTML](https://github.com/logisticPM/product-lens/releases/latest/download/product-lens-demo.html).
+
+## Change just one thing
+
+You chose a discount, a minimum quantity and a coupon policy. What if you want to try a different rate without retyping the rest? Try this in one DSH chat.
+
+> Use product_lens to preview 15% off at 8 items with coupon stacking enabled. Show fictional baskets of 7, 8 and 9 items. Wait for my confirmation.
+
+Choose **Use this result**. Copy the follow-up into the same chat and append this request.
+
+> Read my confirmed selection. Use that preview id and changes to try 12% off. Keep my minimum, coupon choice and orders. Show me the revision before editing code.
+
+Check the values in the new preview. Confirm it or cancel the draft and return to your earlier choice. Revisions need the installed plugin. The online demo shows a single preview.
+
+**How it adapts** — The model decides whether to ask, which supported view to offer and which examples to show. Lens validates the data and remembers confirmations within the session. The coding agent edits and tests the project. Automatic overlays on arbitrary live apps remain experimental. See [public experiments and limitations](RESEARCH.md#v104).
 
 [![Drag a sidebar, toggle a business rule and edit a fifth draft](assets/overview.png)](https://logisticpm.github.io/product-lens/)
 
@@ -48,7 +62,7 @@ npm start
 
 No npm install needed. This opens DSH Web with the plugin for this session. The plugin has no runtime npm dependencies. Model calls use your existing provider configuration and may incur charges. Tested with Node 24 and DSH Web 0.4.0-alpha.1 on Windows.
 
-Open a disposable copy of the [source release](https://github.com/logisticPM/product-lens/releases/latest/download/product-lens-1.0.3-source.zip). Run the command above from that folder. Try this in DSH.
+Open a disposable copy of the [source release](https://github.com/logisticPM/product-lens/releases/download/v1.0.4/product-lens-1.0.4-source.zip). Run the command above from that folder. Try this in DSH.
 
 > I’m building a team update tool. It’s hard to see what needs follow-up. Inspect examples/settings.json and examples/app.mjs. Use product_lens with a copy preview for these notes: Rae sent the draft. Bo is waiting for a quote. No launch date was agreed. Let me edit an example first. After I confirm, change only copy.instruction and verify the behavior with new notes.
 
@@ -63,7 +77,7 @@ From a trusted project, run this with the actual absolute path to the extracted 
 dsh web --patch "/absolute/path/to/product-lens/local.yml" --host 127.0.0.1
 ```
 
-For an npm archive, install in a separate empty folder using `npm install --ignore-scripts /path/to/dsh-product-lens-1.0.3.tgz`. Pass the absolute path to `node_modules/dsh-product-lens/cordis.patch.yml` instead. Load one patch only. Restart without it to remove the tool.
+For an npm archive, install in a separate empty folder using `npm install --ignore-scripts /path/to/dsh-product-lens-1.0.4.tgz`. Pass the absolute path to `node_modules/dsh-product-lens/cordis.patch.yml` instead. Load one patch only. Restart without it to remove the tool.
 
 ### If you get stuck
 
@@ -89,9 +103,13 @@ The tool accepts a JSON string in `spec`. See examples/panels.json. For other ta
 
 These views are constrained simulations. Automatic discovery of arbitrary application logic and direct mutation of a running third-party app are outside this release.
 
+## For plugin developers
+
+- Use a confirmed layout or checkout ID in the same session. For example, send `{"id":"<id>","changes":"{\"percent\":12}"}`. Only one pending revision is allowed per parent. Use spec for an independent preview.
+- When the tool returns `needs_input`, use the latest id and fixes for the listed fields only. Money corrections require explicit units such as `cents 250` or `USD 2.50`. Ask for missing data. Incomplete repairs expire after 30 minutes.
+
 ## Privacy and verification
 
 The local server keeps up to 64 decisions in memory for 30 minutes. Links allow editing until confirmation or cancellation. Keep them private. The plugin has no telemetry and makes no external requests. Agent and provider retention are separate. Restart clears server state. Use fictional inputs for public reports.
 
 Run `npm test` from source. See CONTRIBUTING.md for browser and paid model tests, RESEARCH.md for limitations and evidence/ in the source archive for the tested changes. MIT license.
-
